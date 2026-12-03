@@ -1,0 +1,9 @@
+{
+  "name": "Calculadora de Porcentajes",
+  "short_name": "Calc %",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f4f8",
+  "theme_color": "#007aff",
+  "icons": []
+}
