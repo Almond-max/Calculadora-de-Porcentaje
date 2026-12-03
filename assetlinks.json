@@ -1,8 +1,0 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.deyvid.cal",
-        "sha256_cert_fingerprints": ["38:DA:E2:07:7B:7B:64:ED:63:CC:4B:BE:8D:C8:21:E0:32:3F:80:BC:67:4B:7B:58:89:49:30:C9:90:81:F1:54"]
-      }
-    }]
