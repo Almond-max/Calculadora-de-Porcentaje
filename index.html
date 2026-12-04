@@ -79,7 +79,7 @@
   input::placeholder { color: var(--text-soft); }
 
   button {
-  width: 100% !important;
+  flex: 1; /* Esto hace que Sumar y Restar se dividan el espacio */
   height: 60px;
   font-size: 18px;
   font-weight: bold;
@@ -88,17 +88,6 @@
   color: #fff;
   cursor: pointer;
   transition: opacity 0.15s;
-  display: block;
-  margin-bottom: 10px;
-}
-button:active { opacity: 0.8; }
-.btn-suma { background: var(--suma); }
-.btn-resta { background: var(--resta); }
-.btn-limpiar { 
-  height: 50px; 
-  font-size: 16px; 
-  background: var(--limpiar); 
-  width: 100% !important;
 }
   
   .total { font-size: 34px; font-weight: bold; text-align: center; color: var(--text); padding: 8px 0; }
@@ -141,10 +130,11 @@ button:active { opacity: 0.8; }
   <label for="pct" style="margin-top: 10px; display: block;">Porcentaje (%):</label>
   <input id="pct" type="number" inputmode="decimal" step="any" placeholder="Ej. 7 o 15">
 
-  <button class="btn-suma" onclick="operar('suma')">Sumar porcentaje (+)</button>
-  <button class="btn-resta" onclick="operar('resta')">Restar porcentaje (-)</button>
-  <button class="btn-limpiar" onclick="limpiarNormal()">Limpiar</button>
-
+      <div style="display: flex; gap: 10px; margin-top: 15px; margin-bottom: 10px;">
+      <button class="btn-suma" onclick="operar('suma')" style="margin-bottom: 0;">Sumar (+)</button>
+      <button class="btn-resta" onclick="operar('resta')" style="margin-bottom: 0;">Restar (-)</button>
+</div>
+    <button class="btn-limpiar" onclick="limpiarNormal()">Limpiar</button>
   <div class="total" id="total">0.00</div>
   <div class="detalle" id="detalle">Factor: — | Cambio: —</div>
 </div>
