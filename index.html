@@ -19,35 +19,14 @@
     --resta: #ff3b30;
     --limpiar: #8e8e93;
   }
-  /* Modo oscuro */
   body[data-theme="dark"] {
-    --bg: #1c1c1e;
-    --card: #2c2c2e;
-    --text: #f2f2f7;
-    --text-soft: #aeaeb2;
-    --label: #d1d1d6;
-    --border: #3a3a3c;
-    --accent: #0a84ff;
-    --suma: #30d158;
-    --resta: #ff453a;
-    --limpiar: #636366;
+    --bg: #1c1c1e; --card: #2c2c2e; --text: #f2f2f7; --text-soft: #aeaeb2; --label: #d1d1d6; --border: #3a3a3c; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #636366;
   }
-  /* Modo AMOLED (negro puro) */
   body[data-theme="amoled"] {
-    --bg: #000000;
-    --card: #0a0a0a;
-    --text: #ffffff;
-    --text-soft: #8e8e93;
-    --label: #d1d1d6;
-    --border: #1c1c1e;
-    --accent: #0a84ff;
-    --suma: #30d158;
-    --resta: #ff453a;
-    --limpiar: #3a3a3c;
+    --bg: #000000; --card: #0a0a0a; --text: #ffffff; --text-soft: #8e8e93; --label: #d1d1d6; --border: #1c1c1e; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #3a3a3c;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
   html, body {
     margin: 0;
     padding: 0;
@@ -61,103 +40,68 @@
     justify-content: center;
     min-height: 100vh;
   }
+  
+  /* El truco para que el título no choque con la barra de estado */
   .app {
     width: 100%;
     max-width: 390px;
-    padding: 18px;
+    padding: calc(18px + env(safe-area-inset-top)) 18px 18px 18px;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
-  h1 {
-    font-size: 22px;
-    margin: 0 0 6px 0;
-    color: var(--text);
-  }
+  h1 { font-size: 22px; margin: 0 0 6px 0; color: var(--text); }
 
-  /* Selector de tema */
   .theme-selector {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 6px;
-    margin-bottom: 4px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 6px; margin-bottom: 4px;
   }
   .theme-selector button {
-    height: 40px !important;
-    font-size: 11px !important;
-    font-weight: 600;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text-soft);
-    border: 1px solid transparent;
-    cursor: pointer;
-    padding: 0 4px;
-    line-height: 1.15;
-    transition: background 0.2s, color 0.2s;
+    height: 40px !important; font-size: 11px !important; font-weight: 600; border-radius: 8px;
+    background: transparent; color: var(--text-soft); border: 1px solid transparent; cursor: pointer; transition: background 0.2s, color 0.2s;
   }
-  .theme-selector button.active {
-    background: var(--accent);
-    color: #fff;
-  }
+  .theme-selector button.active { background: var(--accent); color: #fff; }
 
-  label {
-    font-size: 15px;
-    color: var(--label);
+  /* Pestañas principales */
+  .tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+  .tabs button {
+    flex: 1; padding: 10px; font-size: 14px; font-weight: bold; border-radius: 8px;
+    background: var(--card); color: var(--text-soft); border: 1px solid var(--border); cursor: pointer;
   }
+  .tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  label { font-size: 15px; color: var(--label); }
   input {
-    width: 100%;
-    height: 52px;
-    font-size: 20px;
-    padding: 0 12px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--card);
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.2s, background 0.25s;
+    width: 100%; height: 52px; font-size: 20px; padding: 0 12px;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); outline: none; transition: border-color 0.2s;
   }
   input:focus { border-color: var(--accent); }
   input::placeholder { color: var(--text-soft); }
 
-  button {
-    height: 58px;
-    font-size: 18px;
-    font-weight: bold;
-    border: none;
-    border-radius: 10px;
-    color: #fff;
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
+  button { height: 58px; font-size: 18px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; transition: opacity 0.15s; }
   button:active { opacity: 0.8; }
   .btn-suma { background: var(--suma); }
   .btn-resta { background: var(--resta); }
-  .btn-limpiar {
-    height: 48px;
-    font-size: 16px;
-    background: var(--limpiar);
+  .btn-limpiar { height: 48px; font-size: 16px; background: var(--limpiar); }
+  
+  .total { font-size: 34px; font-weight: bold; text-align: center; color: var(--text); padding: 8px 0; }
+  .detalle { font-size: 14px; text-align: center; color: var(--text-soft); }
+
+  /* Estilos para la sección 50/30/20 */
+  .presupuesto-resultados { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .presupuesto-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); padding: 15px; border-radius: 10px; border: 1px solid var(--border);
   }
-  .total {
-    font-size: 34px;
-    font-weight: bold;
-    text-align: center;
-    color: var(--text);
-    padding: 8px 0;
-  }
-  .detalle {
-    font-size: 14px;
-    text-align: center;
-    color: var(--text-soft);
-  }
+  .presupuesto-label { font-size: 16px; font-weight: bold; }
+  .presupuesto-valor { font-size: 20px; font-weight: bold; color: var(--accent); }
+  
+  .oculto { display: none !important; }
 </style>
 </head>
 <body data-theme="auto">
 <div class="app">
-  <h1>Calculadora de Porcentajes</h1>
+  <h1>Calculadora</h1>
 
   <div class="theme-selector">
     <button data-mode="auto">Auto</button>
@@ -166,32 +110,72 @@
     <button data-mode="amoled">AMOLED</button>
   </div>
 
-  <label for="monto">Monto:</label>
-  <input id="monto" type="number" inputmode="decimal" step="any" placeholder="Ej. 100">
+  <!-- Pestañas para cambiar de modo -->
+  <div class="tabs">
+    <button id="tab-normal" class="active" onclick="cambiarPestana('normal')">Porcentaje</button>
+    <button id="tab-presupuesto" onclick="cambiarPestana('presupuesto')">Presupuesto 50/30/20</button>
+  </div>
 
-  <label for="pct">Porcentaje (%):</label>
-  <input id="pct" type="number" inputmode="decimal" step="any" placeholder="Ej. 7 o 15">
+  <!-- SECCIÓN 1: CALCULADORA NORMAL -->
+  <div id="seccion-normal">
+    <label for="monto">Monto:</label>
+    <input id="monto" type="number" inputmode="decimal" step="any" placeholder="Ej. 100">
 
-  <button class="btn-suma" onclick="operar('suma')">Sumar porcentaje (+)</button>
-  <button class="btn-resta" onclick="operar('resta')">Restar porcentaje (-)</button>
-  <button class="btn-limpiar" onclick="limpiar()">Limpiar</button>
+    <label for="pct" style="margin-top: 10px; display: block;">Porcentaje (%):</label>
+    <input id="pct" type="number" inputmode="decimal" step="any" placeholder="Ej. 7 o 15">
 
-  <div class="total" id="total">0.00</div>
-  <div class="detalle" id="detalle">Factor: — | Cambio: —</div>
+    <button class="btn-suma" onclick="operar('suma')">Sumar porcentaje (+)</button>
+    <button class="btn-resta" onclick="operar('resta')">Restar porcentaje (-)</button>
+    <button class="btn-limpiar" onclick="limpiarNormal()">Limpiar</button>
+
+    <div class="total" id="total">0.00</div>
+    <div class="detalle" id="detalle">Factor: — | Cambio: —</div>
+  </div>
+
+  <!-- SECCIÓN 2: PRESUPUESTO 50/30/20 -->
+  <div id="seccion-presupuesto" class="oculto">
+    <label for="ingreso">Ingreso Total:</label>
+    <input id="ingreso" type="number" inputmode="decimal" step="any" placeholder="Ej. 1000">
+
+    <button class="btn-suma" onclick="calcularPresupuesto()" style="margin-top: 10px;">Calcular Presupuesto</button>
+    <button class="btn-limpiar" onclick="limpiarPresupuesto()">Limpiar</button>
+
+    <div class="presupuesto-resultados">
+      <div class="presupuesto-item">
+        <span class="presupuesto-label">Necesidades (50%)</span>
+        <span class="presupuesto-valor" id="p50">0.00</span>
+      </div>
+      <div class="presupuesto-item">
+        <span class="presupuesto-label">Gustos (30%)</span>
+        <span class="presupuesto-valor" id="p30">0.00</span>
+      </div>
+      <div class="presupuesto-item">
+        <span class="presupuesto-label">Ahorros (20%)</span>
+        <span class="presupuesto-valor" id="p20">0.00</span>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
-// ---------- Tema ----------
+// --- PREVENIR DESTELLO BLANCO AL INICIAR ---
+(function() {
+  const savedTheme = localStorage.getItem("calc-theme") || "auto";
+  let effective = savedTheme;
+  if (savedTheme === "auto") {
+    effective = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  const colors = { light: "#f2f4f8", dark: "#1c1c1e", amoled: "#000000" };
+  document.documentElement.style.backgroundColor = colors[effective] || "#f2f4f8";
+})();
+
+// --- LÓGICA DE TEMAS ---
 const THEME_KEY = "calc-theme";
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const buttons = document.querySelectorAll(".theme-selector button");
 const mediaDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-const THEME_COLORS = {
-  light: "#f2f4f8",
-  dark:  "#1c1c1e",
-  amoled:"#000000",
-};
+const THEME_COLORS = { light: "#f2f4f8", dark: "#1c1c1e", amoled: "#000000" };
 
 function applyTheme(mode) {
   let effective = mode;
@@ -199,8 +183,8 @@ function applyTheme(mode) {
     effective = mediaDark.matches ? "dark" : "light";
   }
   document.body.setAttribute("data-theme", effective);
+  document.documentElement.style.backgroundColor = THEME_COLORS[effective] || "#f2f4f8";
   if (themeMeta) themeMeta.setAttribute("content", THEME_COLORS[effective] || "#f2f4f8");
-
   buttons.forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
 }
 
@@ -209,20 +193,34 @@ function setTheme(mode) {
   applyTheme(mode);
 }
 
-buttons.forEach(b => {
-  b.addEventListener("click", () => setTheme(b.dataset.mode));
-});
-
-// Reaccionar a cambios del sistema cuando estamos en modo auto
+buttons.forEach(b => { b.addEventListener("click", () => setTheme(b.dataset.mode)); });
 mediaDark.addEventListener("change", () => {
   const saved = localStorage.getItem(THEME_KEY) || "auto";
   if (saved === "auto") applyTheme("auto");
 });
-
-// Inicializar
 setTheme(localStorage.getItem(THEME_KEY) || "auto");
 
-// ---------- Calculadora ----------
+// --- CAMBIO DE PESTAÑAS ---
+function cambiarPestana(pestana) {
+  const btnNormal = document.getElementById("tab-normal");
+  const btnPresupuesto = document.getElementById("tab-presupuesto");
+  const secNormal = document.getElementById("seccion-normal");
+  const secPresupuesto = document.getElementById("seccion-presupuesto");
+
+  if (pestana === 'normal') {
+    btnNormal.classList.add('active');
+    btnPresupuesto.classList.remove('active');
+    secNormal.classList.remove('oculto');
+    secPresupuesto.classList.add('oculto');
+  } else {
+    btnPresupuesto.classList.add('active');
+    btnNormal.classList.remove('active');
+    secPresupuesto.classList.remove('oculto');
+    secNormal.classList.add('oculto');
+  }
+}
+
+// --- LÓGICA CALCULADORA NORMAL ---
 function leerNumero(id) {
   const raw = document.getElementById(id).value.replace(",", ".").trim();
   if (!raw) throw new Error("vacío");
@@ -254,11 +252,35 @@ function operar(tipo) {
   detalleEl.textContent = `Factor: ×${+factor.toFixed(4)} | Cambio: ${cambio >= 0 ? "+" : ""}${formato(cambio)}`;
 }
 
-function limpiar() {
+function limpiarNormal() {
   document.getElementById("monto").value = "";
   document.getElementById("pct").value = "";
   document.getElementById("total").textContent = "0.00";
   document.getElementById("detalle").textContent = "Factor: — | Cambio: —";
+}
+
+// --- LÓGICA PRESUPUESTO 50/30/20 ---
+function calcularPresupuesto() {
+  let ingreso;
+  try {
+    ingreso = leerNumero("ingreso");
+  } catch (e) {
+    document.getElementById("p50").textContent = "Error";
+    document.getElementById("p30").textContent = "Error";
+    document.getElementById("p20").textContent = "Error";
+    return;
+  }
+  
+  document.getElementById("p50").textContent = formato(ingreso * 0.50);
+  document.getElementById("p30").textContent = formato(ingreso * 0.30);
+  document.getElementById("p20").textContent = formato(ingreso * 0.20);
+}
+
+function limpiarPresupuesto() {
+  document.getElementById("ingreso").value = "";
+  document.getElementById("p50").textContent = "0.00";
+  document.getElementById("p30").textContent = "0.00";
+  document.getElementById("p20").textContent = "0.00";
 }
 </script>
 </body>
