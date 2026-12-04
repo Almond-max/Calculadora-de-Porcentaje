@@ -78,11 +78,28 @@
   input:focus { border-color: var(--accent); }
   input::placeholder { color: var(--text-soft); }
 
-  button { height: 58px; font-size: 18px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; transition: opacity 0.15s; }
-  button:active { opacity: 0.8; }
-  .btn-suma { background: var(--suma); }
-  .btn-resta { background: var(--resta); }
-  .btn-limpiar { height: 48px; font-size: 16px; background: var(--limpiar); }
+  button {
+  width: 100% !important;
+  height: 60px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  display: block;
+  margin-bottom: 10px;
+}
+button:active { opacity: 0.8; }
+.btn-suma { background: var(--suma); }
+.btn-resta { background: var(--resta); }
+.btn-limpiar { 
+  height: 50px; 
+  font-size: 16px; 
+  background: var(--limpiar); 
+  width: 100% !important;
+}
   
   .total { font-size: 34px; font-weight: bold; text-align: center; color: var(--text); padding: 8px 0; }
   .detalle { font-size: 14px; text-align: center; color: var(--text-soft); }
