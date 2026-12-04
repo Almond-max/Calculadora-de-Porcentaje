@@ -9,41 +9,32 @@
 <link rel="manifest" href="manifest.json">
 <style>
   :root {
-    --bg: #f2f4f8;
-    --card: #ffffff;
-    --text: #1c1c1e;
-    --text-soft: #636366;
-    --label: #3a3a3c;
-    --border: #c7c7cc;
-    --accent: #007aff;
-    --suma: #34c759;
-    --resta: #ff3b30;
-    --limpiar: #8e8e93;
-    --menu-bg: #ffffff;
+    --bg: #f2f4f8; --card: #ffffff; --text: #1c1c1e; --text-soft: #636366;
+    --label: #3a3a3c; --border: #c7c7cc; --accent: #007aff;
+    --suma: #34c759; --resta: #ff3b30; --limpiar: #8e8e93;
+    --menu-bg: #ffffff; --progress-bg: #e5e5ea; --necesidad: #007aff; --ocio: #ff9500;
   }
   body[data-theme="dark"] {
-    --bg: #1c1c1e; --card: #2c2c2e; --text: #f2f2f7; --text-soft: #aeaeb2; --label: #d1d1d6; --border: #3a3a3c; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #636366; --menu-bg: #2c2c2e;
+    --bg: #1c1c1e; --card: #2c2c2e; --text: #f2f2f7; --text-soft: #aeaeb2; --label: #d1d1d6; --border: #3a3a3c; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #636366; --menu-bg: #2c2c2e; --progress-bg: #3a3a3c; --necesidad: #0a84ff; --ocio: #ff9f0a;
   }
   body[data-theme="amoled"] {
-    --bg: #000000; --card: #0a0a0a; --text: #ffffff; --text-soft: #8e8e93; --label: #d1d1d6; --border: #1c1c1e; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #3a3a3c; --menu-bg: #000000;
+    --bg: #000000; --card: #0a0a0a; --text: #ffffff; --text-soft: #8e8e93; --label: #d1d1d6; --border: #1c1c1e; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #3a3a3c; --menu-bg: #000000; --progress-bg: #1c1c1e; --necesidad: #0a84ff; --ocio: #ff9f0a;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; padding: 0;
-    background: var(--bg); color: var(--text);
-    transition: background 0.25s ease, color 0.25s ease;
-    overflow-x: hidden;
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    display: flex; justify-content: center; min-height: 100vh;
-  }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); transition: background 0.25s, color 0.25s; overflow-x: hidden; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; min-height: 100vh; }
   
-  /* --- MENÚ LATERAL --- */
+  /* --- MENÚ LATERAL (CORREGIDO EL ESPACIO SUPERIOR) --- */
   .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
   .overlay.active { opacity: 1; pointer-events: auto; }
-  .sidebar { position: fixed; top: 0; left: -280px; width: 280px; height: 100%; background: var(--menu-bg); z-index: 20; box-shadow: 2px 0 10px rgba(0,0,0,0.2); transition: left 0.3s ease; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .sidebar { 
+    position: fixed; top: 0; left: -280px; width: 280px; height: 100%; 
+    background: var(--menu-bg); z-index: 20; box-shadow: 2px 0 10px rgba(0,0,0,0.2); 
+    transition: left 0.3s ease; 
+    padding: calc(25px + env(safe-area-inset-top)) 20px 20px 20px; /* Espacio para la barra de estado */
+    display: flex; flex-direction: column; gap: 10px; 
+  }
   .sidebar.open { left: 0; }
   .sidebar h2 { margin: 0 0 10px 0; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
   .menu-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 12px 15px; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
@@ -52,50 +43,54 @@
   .submenu button { height: 40px; font-size: 14px; font-weight: 600; border-radius: 8px; text-align: left; padding: 0 15px; background: transparent; color: var(--text-soft); border: 1px solid transparent; cursor: pointer; transition: 0.2s; }
   .submenu button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-  /* --- APP --- */
-  .app {
-    width: 100%; max-width: 390px;
-    padding: calc(30px + env(safe-area-inset-top)) 18px 30px 18px;
-    display: flex; flex-direction: column; gap: 12px; z-index: 1;
-  }
+  /* --- CONTENEDORES DE PANTALLA --- */
+  .pantalla { display: none; width: 100%; max-width: 390px; padding: calc(20px + env(safe-area-inset-top)) 18px 30px 18px; flex-direction: column; gap: 12px; z-index: 1; }
+  .pantalla.activa { display: flex; }
 
   .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
   .btn-menu { background: transparent; border: none; color: var(--text); font-size: 28px; cursor: pointer; padding: 0 10px 0 0; line-height: 1; }
   h1 { font-size: 22px; margin: 0; color: var(--text); flex: 1; text-align: center; padding-right: 28px;}
 
+  /* --- PESTAÑAS --- */
+  .tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+  .tabs button { flex: 1; padding: 10px; font-size: 14px; font-weight: bold; border-radius: 8px; background: var(--card); color: var(--text-soft); border: 1px solid var(--border); cursor: pointer; }
+  .tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
   label { font-size: 15px; color: var(--label); margin-top: 10px; display: block; }
-  input {
-    width: 100%; height: 52px; font-size: 20px; padding: 0 12px;
-    border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); outline: none; transition: border-color 0.2s;
-  }
+  input { width: 100%; height: 52px; font-size: 20px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); outline: none; transition: border-color 0.2s; }
   input:focus { border-color: var(--accent); }
   input::placeholder { color: var(--text-soft); }
 
-  /* ESTILOS DE LOS BOTONES CORREGIDOS */
-  .btn-suma, .btn-resta {
-    flex: 1; height: 60px; font-size: 18px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer;
-  }
+  /* --- BOTONES --- */
+  .btn-suma, .btn-resta { flex: 1; height: 60px; font-size: 18px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; }
   .btn-suma { background: var(--suma); }
   .btn-resta { background: var(--resta); }
-  
-  .btn-limpiar { 
-    width: 100%; height: 50px; font-size: 16px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer;
-    background: var(--limpiar); margin-top: 10px;
-  }
-  
+  .btn-limpiar { width: 100%; height: 50px; font-size: 16px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; background: var(--limpiar); margin-top: 10px; }
   button:active { opacity: 0.8; }
 
   .total { font-size: 34px; font-weight: bold; text-align: center; color: var(--text); padding: 8px 0; }
   .detalle { font-size: 14px; text-align: center; color: var(--text-soft); }
+
+  /* --- CALCULADORA 50/30/20 --- */
+  .calc-card { background: var(--card); padding: 15px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
+  .calc-header { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 5px; font-size: 16px;}
+  .barra-fondo { width: 100%; height: 12px; background: var(--progress-bg); border-radius: 6px; overflow: hidden; margin-top: 8px;}
+  .barra-relleno { height: 100%; width: 0%; transition: width 0.3s; }
+  .texto-necesidad { color: var(--necesidad); }
+  .texto-ocio { color: var(--ocio); }
+  .texto-ahorro { color: var(--suma); }
+  .bg-necesidad { background: var(--necesidad); }
+  .bg-ocio { background: var(--ocio); }
+  .bg-ahorro { background: var(--suma); }
+  .info-extra { font-size: 13px; color: var(--text-soft); margin-top: 5px; }
+  .oculto { display: none !important; }
 </style>
 </head>
 <body data-theme="auto">
 
-<!-- MENÚ LATERAL -->
 <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 <div class="sidebar" id="sidebar">
   <h2>⚙️ Ajustes</h2>
-  
   <button class="menu-btn" onclick="toggleSubmenu()">🎨 Temas <span id="icono-flecha">▼</span></button>
   <div class="submenu" id="submenu-temas">
     <button data-mode="auto">🌗 Auto</button>
@@ -103,34 +98,61 @@
     <button data-mode="dark">🌙 Oscuro</button>
     <button data-mode="amoled">🖤 AMOLED</button>
   </div>
-  
   <div style="margin-top: auto; text-align: center; font-size: 12px; color: var(--text-soft);">
     Calculadora v2.0
   </div>
 </div>
 
-<!-- CONTENIDO DE LA APP -->
-<div class="app">
+<div class="pantalla activa" id="pantalla-principal">
   <div class="header-top">
     <button class="btn-menu" onclick="toggleMenu()">☰</button>
     <h1>Calculadora</h1>
   </div>
 
-  <label for="monto">Monto:</label>
-  <input id="monto" type="number" inputmode="decimal" step="any" placeholder="Ej. 100">
-
-  <label for="pct">Porcentaje (%):</label>
-  <input id="pct" type="number" inputmode="decimal" step="any" placeholder="Ej. 7 o 15">
-
-  <div style="display: flex; gap: 10px; margin-top: 15px;">
-    <button class="btn-suma" onclick="operar('suma')">Sumar (+)</button>
-    <button class="btn-resta" onclick="operar('resta')">Restar (-)</button>
+  <div class="tabs">
+    <button id="tab-normal" class="active" onclick="cambiarPestana('normal')">Porcentaje</button>
+    <button id="tab-503020" onclick="cambiarPestana('503020')">Regla 50/30/20</button>
   </div>
-  
-  <button class="btn-limpiar" onclick="limpiarNormal()">Limpiar</button>
 
-  <div class="total" id="total">0.00</div>
-  <div class="detalle" id="detalle">Factor: — | Cambio: —</div>
+  <!-- PESTAÑA 1: PORCENTAJE -->
+  <div id="seccion-normal">
+    <label for="monto">Monto:</label>
+    <input id="monto" type="number" inputmode="decimal" step="any" placeholder="Ej. 100">
+
+    <label for="pct">Porcentaje (%):</label>
+    <input id="pct" type="number" inputmode="decimal" step="any" placeholder="Ej. 7 o 15">
+
+    <div style="display: flex; gap: 10px; margin-top: 15px;">
+      <button class="btn-suma" onclick="operar('suma')">Sumar (+)</button>
+      <button class="btn-resta" onclick="operar('resta')">Restar (-)</button>
+    </div>
+    
+    <button class="btn-limpiar" onclick="limpiarNormal()">Limpiar</button>
+
+    <div class="total" id="total">0.00</div>
+    <div class="detalle" id="detalle">Factor: — | Cambio: —</div>
+  </div>
+
+  <!-- PESTAÑA 2: 50/30/20 -->
+  <div id="seccion-503020" class="oculto">
+    <label for="ingreso-503020">Ingreso Total ($):</label>
+    <input id="ingreso-503020" type="number" inputmode="decimal" step="any" placeholder="Ej. 1000" oninput="actualizarCalculadora()">
+
+    <div class="calc-card" style="margin-top: 15px;">
+      <div class="calc-header"><span class="texto-necesidad">Necesidades (50%)</span><span class="texto-necesidad" id="calc-val-nec">$0.00</span></div>
+      <div class="barra-fondo"><div class="barra-relleno bg-necesidad" id="barra-nec" style="width: 100%;"></div></div>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-header"><span class="texto-ocio">Ocio (30%)</span><span class="texto-ocio" id="calc-val-ocio">$0.00</span></div>
+      <div class="barra-fondo"><div class="barra-relleno bg-ocio" id="barra-ocio" style="width: 100%;"></div></div>
+    </div>
+
+    <div class="calc-card">
+      <div class="calc-header"><span class="texto-ahorro">Ahorros (20%)</span><span class="texto-ahorro" id="calc-val-ahorro">$0.00</span></div>
+      <div class="barra-fondo"><div class="barra-relleno bg-ahorro" id="barra-ahorro" style="width: 100%;"></div></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -146,47 +168,53 @@ function toggleSubmenu() {
   flecha.textContent = submenu.classList.contains("active") ? "▲" : "▼";
 }
 
+// --- CAMBIO DE PESTAÑAS ---
+function cambiarPestana(pestana) {
+  const btnNormal = document.getElementById("tab-normal");
+  const btn503020 = document.getElementById("tab-503020");
+  const secNormal = document.getElementById("seccion-normal");
+  const sec503020 = document.getElementById("seccion-503020");
+
+  if (pestana === 'normal') {
+    btnNormal.classList.add('active');
+    btn503020.classList.remove('active');
+    secNormal.classList.remove('oculto');
+    sec503020.classList.add('oculto');
+  } else {
+    btn503020.classList.add('active');
+    btnNormal.classList.remove('active');
+    sec503020.classList.remove('oculto');
+    secNormal.classList.add('oculto');
+  }
+}
+
 // --- TEMAS ---
 (function() {
   const savedTheme = localStorage.getItem("calc-theme") || "auto";
   let effective = savedTheme;
-  if (savedTheme === "auto") {
-    effective = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
+  if (savedTheme === "auto") { effective = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
   const colors = { light: "#f2f4f8", dark: "#1c1c1e", amoled: "#000000" };
   document.documentElement.style.backgroundColor = colors[effective] || "#f2f4f8";
 })();
-
 const THEME_KEY = "calc-theme";
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const buttons = document.querySelectorAll(".submenu button");
 const mediaDark = window.matchMedia("(prefers-color-scheme: dark)");
 const THEME_COLORS = { light: "#f2f4f8", dark: "#1c1c1e", amoled: "#000000" };
-
 function applyTheme(mode) {
   let effective = mode;
-  if (mode === "auto") {
-    effective = mediaDark.matches ? "dark" : "light";
-  }
+  if (mode === "auto") { effective = mediaDark.matches ? "dark" : "light"; }
   document.body.setAttribute("data-theme", effective);
   document.documentElement.style.backgroundColor = THEME_COLORS[effective] || "#f2f4f8";
   if (themeMeta) themeMeta.setAttribute("content", THEME_COLORS[effective] || "#f2f4f8");
   buttons.forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
 }
-
-function setTheme(mode) {
-  localStorage.setItem(THEME_KEY, mode);
-  applyTheme(mode);
-}
-
+function setTheme(mode) { localStorage.setItem(THEME_KEY, mode); applyTheme(mode); }
 buttons.forEach(b => { b.addEventListener("click", () => setTheme(b.dataset.mode)); });
-mediaDark.addEventListener("change", () => {
-  const saved = localStorage.getItem(THEME_KEY) || "auto";
-  if (saved === "auto") applyTheme("auto");
-});
+mediaDark.addEventListener("change", () => { const saved = localStorage.getItem(THEME_KEY) || "auto"; if (saved === "auto") applyTheme("auto"); });
 setTheme(localStorage.getItem(THEME_KEY) || "auto");
 
-// --- LÓGICA CALCULADORA ---
+// --- LÓGICA CALCULADORA NORMAL ---
 function leerNumero(id) {
   const raw = document.getElementById(id).value.replace(",", ".").trim();
   if (!raw) throw new Error("vacío");
@@ -194,11 +222,7 @@ function leerNumero(id) {
   if (isNaN(n)) throw new Error("inválido");
   return n;
 }
-
-function formato(n) {
-  return n.toLocaleString("es-PA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
+function formato(n) { return n.toLocaleString("es-PA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function operar(tipo) {
   const totalEl = document.getElementById("total");
   const detalleEl = document.getElementById("detalle");
@@ -217,12 +241,25 @@ function operar(tipo) {
   totalEl.textContent = formato(total);
   detalleEl.textContent = `Factor: ×${+factor.toFixed(4)} | Cambio: ${cambio >= 0 ? "+" : ""}${formato(cambio)}`;
 }
-
 function limpiarNormal() {
   document.getElementById("monto").value = "";
   document.getElementById("pct").value = "";
   document.getElementById("total").textContent = "0.00";
   document.getElementById("detalle").textContent = "Factor: — | Cambio: —";
+}
+
+// --- LÓGICA 50/30/20 ---
+function actualizarCalculadora() {
+  const ingreso = parseFloat(document.getElementById("ingreso-503020").value) || 0;
+  if (ingreso > 0) {
+    document.getElementById("calc-val-nec").textContent = "$" + formato(ingreso * 0.50);
+    document.getElementById("calc-val-ocio").textContent = "$" + formato(ingreso * 0.30);
+    document.getElementById("calc-val-ahorro").textContent = "$" + formato(ingreso * 0.20);
+  } else {
+    document.getElementById("calc-val-nec").textContent = "$0.00";
+    document.getElementById("calc-val-ocio").textContent = "$0.00";
+    document.getElementById("calc-val-ahorro").textContent = "$0.00";
+  }
 }
 </script>
 </body>
