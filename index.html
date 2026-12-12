@@ -41,7 +41,7 @@
 
   .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
   .btn-menu { background: transparent; border: none; color: var(--text); font-size: 28px; cursor: pointer; padding: 0 10px 0 0; line-height: 1; }
-  h1 { font-size: 22px; margin: 0; color: var(--text); flex: 1; text-align: center; padding-right: 28px;}
+  h1 { font-size: 22px; margin: 0; color: var(--text); flex: 1; text-align: center; padding-right: 28px; }
 
   /* Pestañas */
   .tabs { display: flex; gap: 8px; margin-bottom: 8px; }
@@ -53,17 +53,20 @@
   input:focus { border-color: var(--accent); }
   input::placeholder { color: var(--text-soft); }
 
-  .btn-suma, .btn-resta { flex: 1; height: 60px; font-size: 18px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; }
+  .acciones-pct { display: flex; gap: 8px; margin-top: 15px; }
+  .btn-suma, .btn-resta, .btn-cargo { flex: 1; height: 56px; font-size: 15px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; }
   .btn-suma { background: var(--suma); }
   .btn-resta { background: var(--resta); }
+  .btn-cargo { background: var(--accent); }
   .btn-limpiar { width: 100%; height: 50px; font-size: 16px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; background: var(--limpiar); margin-top: 10px; }
+  .btn-limpiar-503020 { margin-top: 20px; }
   button:active { opacity: 0.8; }
 
   .total { font-size: 34px; font-weight: bold; text-align: center; color: var(--text); padding: 8px 0; }
-  .detalle { font-size: 14px; text-align: center; color: var(--text-soft); }
+  .detalle { font-size: 14px; text-align: center; color: var(--text-soft); line-height: 1.4; }
 
-  /* Diseño del 50/30/20 (Simple y con colores en el texto) */
-  .presupuesto-resultados { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  /* Diseño del 50/30/20 */
+  .presupuesto-resultados { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .presupuesto-item { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 15px; border-radius: 10px; border: 1px solid var(--border); }
   .presupuesto-label { font-size: 16px; font-weight: bold; }
   .presupuesto-valor { font-size: 20px; font-weight: bold; }
@@ -106,11 +109,12 @@
     <input id="monto" type="number" inputmode="decimal" step="any" placeholder="Ej. 100">
 
     <label for="pct">Porcentaje (%):</label>
-    <input id="pct" type="number" inputmode="decimal" step="any" placeholder="Ej. 7 o 15">
+    <input id="pct" type="number" inputmode="decimal" step="any" placeholder="Ej. 10 o 15">
 
-    <div style="display: flex; gap: 10px; margin-top: 15px;">
+    <div class="acciones-pct">
       <button class="btn-suma" onclick="operar('suma')">Sumar (+)</button>
       <button class="btn-resta" onclick="operar('resta')">Restar (-)</button>
+      <button class="btn-cargo" onclick="operar('cargo')">Sacar %</button>
     </div>
     
     <button class="btn-limpiar" onclick="limpiarNormal()">Limpiar</button>
@@ -139,8 +143,7 @@
       </div>
     </div>
 
-    <!-- Botón de Limpiar bien puesto al final -->
-    <button class="btn-limpiar" onclick="limpiar503020()" style="margin-top: 20px;">Limpiar</button>
+    <button class="btn-limpiar btn-limpiar-503020" onclick="limpiar503020()">Limpiar</button>
   </div>
 </div>
 
@@ -176,24 +179,19 @@ function cambiarPestana(pestana) {
 }
 
 // --- TEMAS ---
-(function() {
-  const savedTheme = localStorage.getItem("calc-theme") || "auto";
-  let effective = savedTheme;
-  if (savedTheme === "auto") { effective = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
-  const colors = { light: "#f2f4f8", dark: "#1c1c1e", amoled: "#000000" };
-  document.documentElement.style.backgroundColor = colors[effective] || "#f2f4f8";
-})();
 const THEME_KEY = "calc-theme";
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 const buttons = document.querySelectorAll(".submenu button");
 const mediaDark = window.matchMedia("(prefers-color-scheme: dark)");
 const THEME_COLORS = { light: "#f2f4f8", dark: "#1c1c1e", amoled: "#000000" };
+
 function applyTheme(mode) {
   let effective = mode;
   if (mode === "auto") { effective = mediaDark.matches ? "dark" : "light"; }
+  const color = THEME_COLORS[effective] || "#f2f4f8";
   document.body.setAttribute("data-theme", effective);
-  document.documentElement.style.backgroundColor = THEME_COLORS[effective] || "#f2f4f8";
-  if (themeMeta) themeMeta.setAttribute("content", THEME_COLORS[effective] || "#f2f4f8");
+  document.documentElement.style.backgroundColor = color;
+  if (themeMeta) themeMeta.setAttribute("content", color);
   buttons.forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
 }
 function setTheme(mode) { localStorage.setItem(THEME_KEY, mode); applyTheme(mode); }
@@ -206,10 +204,11 @@ function leerNumero(id) {
   const raw = document.getElementById(id).value.replace(",", ".").trim();
   if (!raw) throw new Error("vacío");
   const n = parseFloat(raw);
-  if (isNaN(n)) throw new Error("inválido");
+  if (!Number.isFinite(n)) throw new Error("inválido");
   return n;
 }
 function formato(n) { return n.toLocaleString("es-PA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
 function operar(tipo) {
   const totalEl = document.getElementById("total");
   const detalleEl = document.getElementById("detalle");
@@ -222,12 +221,24 @@ function operar(tipo) {
     detalleEl.textContent = "Ingresa monto y porcentaje válidos.";
     return;
   }
+
+  const partePorcentaje = monto * (pct / 100);
+
+  if (tipo === "cargo") {
+    const restante = monto - partePorcentaje;
+    const conSuma = monto + partePorcentaje;
+    totalEl.textContent = formato(partePorcentaje);
+    detalleEl.textContent = `${pct}% de ${formato(monto)} | Restante: ${formato(restante)} | Con +%: ${formato(conSuma)}`;
+    return;
+  }
+
   const factor = tipo === "suma" ? 1 + pct / 100 : 1 - pct / 100;
   const total = monto * factor;
   const cambio = total - monto;
   totalEl.textContent = formato(total);
   detalleEl.textContent = `Factor: ×${+factor.toFixed(4)} | Cambio: ${cambio >= 0 ? "+" : ""}${formato(cambio)}`;
 }
+
 function limpiarNormal() {
   document.getElementById("monto").value = "";
   document.getElementById("pct").value = "";
@@ -237,8 +248,9 @@ function limpiarNormal() {
 
 // --- LÓGICA 50/30/20 ---
 function actualizarCalculadora() {
-  const ingreso = parseFloat(document.getElementById("ingreso-503020").value) || 0;
-  if (ingreso > 0) {
+  const raw = document.getElementById("ingreso-503020").value.replace(",", ".").trim();
+  const ingreso = parseFloat(raw);
+  if (Number.isFinite(ingreso) && ingreso > 0) {
     document.getElementById("calc-val-nec").textContent = "$" + formato(ingreso * 0.50);
     document.getElementById("calc-val-ocio").textContent = "$" + formato(ingreso * 0.30);
     document.getElementById("calc-val-ahorro").textContent = "$" + formato(ingreso * 0.20);
