@@ -24,7 +24,7 @@
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); transition: background 0.25s, color 0.25s; overflow-x: hidden; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
 
-  .pantalla { display: flex; width: 100%; max-width: 400px; padding: calc(20px + env(safe-area-inset-top)) 18px 30px 18px; flex-direction: column; gap: 12px; }
+  .pantalla { display: flex; width: 100%; max-width: 400px; padding: calc(20px + env(safe-area-inset-top)) 18px 34px 18px; flex-direction: column; gap: 12px; }
 
   .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 10px; }
   h1 { font-size: 22px; margin: 0; color: var(--text); }
@@ -51,28 +51,125 @@
   input:focus { border-color: var(--accent); }
   input::placeholder { color: var(--text-soft); }
 
-  .acciones-pct { display: flex; gap: 8px; margin-top: 15px; }
+  /* Porcentajes rápidos */
+  .chips-pct { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .chip-pct {
+    flex: 1;
+    min-width: 52px;
+    padding: 8px 6px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .acciones-pct { display: flex; gap: 8px; margin-top: 14px; }
   .btn-suma, .btn-resta, .btn-cargo { flex: 1; height: 56px; font-size: 15px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; }
   .btn-suma { background: var(--suma); }
   .btn-resta { background: var(--resta); }
   .btn-cargo { background: var(--accent); }
-  .btn-limpiar { width: 100%; height: 50px; font-size: 16px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; background: var(--limpiar); margin-top: 10px; }
-  .btn-limpiar-503020 { margin-top: 20px; }
+  .btn-limpiar { width: 100%; height: 48px; font-size: 15px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; background: var(--limpiar); margin-top: 10px; }
   button:active { opacity: 0.8; }
 
-  .total { font-size: 34px; font-weight: bold; text-align: center; color: var(--text); padding: 8px 0; }
+  .total {
+    font-size: 34px;
+    font-weight: bold;
+    text-align: center;
+    color: var(--text);
+    padding: 8px 0 2px 0;
+    cursor: pointer;
+  }
+  .copiar-hint { font-size: 12px; text-align: center; color: var(--accent); min-height: 16px; font-weight: 600; }
   .detalle { font-size: 14px; text-align: center; color: var(--text-soft); line-height: 1.4; }
 
-  /* Diseño del 50/30/20 */
-  .presupuesto-resultados { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-  .presupuesto-item { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 15px; border-radius: 10px; border: 1px solid var(--border); }
-  .presupuesto-label { font-size: 16px; font-weight: bold; }
-  .presupuesto-valor { font-size: 20px; font-weight: bold; }
-  
-  .color-necesidad { color: #007aff; }
-  .color-ocio { color: #ff9500; }
-  .color-ahorro { color: #34c759; }
-  
+  /* Historial corto */
+  .historial-box { margin-top: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .historial-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+  .btn-mini { background: transparent; border: none; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 4px; }
+  .historial-lista { display: flex; flex-direction: column; gap: 6px; }
+  .historial-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .historial-vacio { font-size: 12px; color: var(--text-soft); text-align: center; padding: 6px 0; }
+
+  /* División editable de porcentajes */
+  .resumen-reparto {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-soft);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .presupuesto-resultados { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .presupuesto-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .parte-nombre {
+    flex: 1.3;
+    min-width: 0;
+    height: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 8px;
+    border-radius: 8px;
+  }
+  .parte-pct-wrap { display: flex; align-items: center; gap: 4px; }
+  .parte-pct {
+    width: 68px;
+    height: 40px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    padding: 0 6px;
+    border-radius: 8px;
+  }
+  .presupuesto-valor { font-size: 17px; font-weight: bold; min-width: 78px; text-align: right; }
+  .btn-quitar {
+    background: transparent;
+    border: none;
+    color: var(--resta);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+  }
+  .btn-agregar {
+    width: 100%;
+    height: 46px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 10px;
+    border: 1px dashed var(--accent);
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn-limpiar-reparto { margin-top: 10px; }
+
   .oculto { display: none !important; }
 
   /* --- AJUSTE AUTOMÁTICO PARA TABLET --- */
@@ -86,15 +183,16 @@
   body.device-tablet .tabs button { padding: 14px; font-size: 16px; }
   body.device-tablet label { font-size: 18px; }
   body.device-tablet input { height: 62px; font-size: 24px; padding: 0 16px; }
+  body.device-tablet .parte-nombre,
+  body.device-tablet .parte-pct { height: 48px; font-size: 17px; }
   body.device-tablet .btn-suma,
   body.device-tablet .btn-resta,
   body.device-tablet .btn-cargo { height: 68px; font-size: 18px; }
   body.device-tablet .btn-limpiar { height: 58px; font-size: 18px; }
   body.device-tablet .total { font-size: 44px; }
   body.device-tablet .detalle { font-size: 16px; }
-  body.device-tablet .presupuesto-item { padding: 20px; }
-  body.device-tablet .presupuesto-label { font-size: 19px; }
-  body.device-tablet .presupuesto-valor { font-size: 24px; }
+  body.device-tablet .presupuesto-item { padding: 16px; }
+  body.device-tablet .presupuesto-valor { font-size: 21px; }
 
   /* --- AJUSTE AUTOMÁTICO PARA ESCRITORIO / NAVEGADOR AMPLIO --- */
   body.device-desktop { align-items: center; }
@@ -108,6 +206,8 @@
   }
   body.device-desktop h1 { font-size: 26px; }
   body.device-desktop input { height: 58px; font-size: 22px; }
+  body.device-desktop .parte-nombre,
+  body.device-desktop .parte-pct { height: 44px; font-size: 16px; }
   body.device-desktop .btn-suma,
   body.device-desktop .btn-resta,
   body.device-desktop .btn-cargo { height: 62px; font-size: 17px; }
@@ -124,7 +224,7 @@
 
   <div class="tabs">
     <button id="tab-normal" class="active" onclick="cambiarPestana('normal')">Porcentaje</button>
-    <button id="tab-503020" onclick="cambiarPestana('503020')">Regla 50/30/20</button>
+    <button id="tab-reparto" onclick="cambiarPestana('reparto')">División %</button>
   </div>
 
   <!-- PESTAÑA 1: PORCENTAJE -->
@@ -135,6 +235,13 @@
     <label for="pct">Porcentaje (%):</label>
     <input id="pct" type="number" inputmode="decimal" step="any" placeholder="Ej. 10 o 15">
 
+    <div class="chips-pct">
+      <button type="button" class="chip-pct" onclick="ponerPct(5)">5%</button>
+      <button type="button" class="chip-pct" onclick="ponerPct(10)">10%</button>
+      <button type="button" class="chip-pct" onclick="ponerPct(15)">15%</button>
+      <button type="button" class="chip-pct" onclick="ponerPct(20)">20%</button>
+    </div>
+
     <div class="acciones-pct">
       <button class="btn-suma" onclick="operar('suma')">Sumar (+)</button>
       <button class="btn-resta" onclick="operar('resta')">Restar (-)</button>
@@ -143,35 +250,42 @@
     
     <button class="btn-limpiar" onclick="limpiarNormal()">Limpiar</button>
 
-    <div class="total" id="total">0.00</div>
+    <div class="total" id="total" onclick="copiarResultado()" title="Toca para copiar">0.00</div>
+    <div class="copiar-hint" id="copiar-hint"></div>
     <div class="detalle" id="detalle">Factor: — | Cambio: —</div>
+
+    <div class="historial-box">
+      <div class="historial-header">
+        <span>Últimos cálculos</span>
+        <button type="button" class="btn-mini" onclick="borrarHistorial()">Borrar</button>
+      </div>
+      <div class="historial-lista" id="historial-lista"></div>
+    </div>
   </div>
 
-  <!-- PESTAÑA 2: 50/30/20 -->
-  <div id="seccion-503020" class="oculto">
-    <label for="ingreso-503020">Ingreso Total ($):</label>
-    <input id="ingreso-503020" type="number" inputmode="decimal" step="any" placeholder="Ej. 1000" oninput="actualizarCalculadora()">
+  <!-- PESTAÑA 2: DIVISIÓN EDITABLE POR PORCENTAJES -->
+  <div id="seccion-reparto" class="oculto">
+    <label for="ingreso-reparto">Monto Total ($):</label>
+    <input id="ingreso-reparto" type="number" inputmode="decimal" step="any" placeholder="Ej. 1000" oninput="actualizarReparto()">
 
-    <div class="presupuesto-resultados">
-      <div class="presupuesto-item">
-        <span class="presupuesto-label color-necesidad">Necesidades (50%)</span>
-        <span class="presupuesto-valor color-necesidad" id="calc-val-nec">$0.00</span>
-      </div>
-      <div class="presupuesto-item">
-        <span class="presupuesto-label color-ocio">Ocio (30%)</span>
-        <span class="presupuesto-valor color-ocio" id="calc-val-ocio">$0.00</span>
-      </div>
-      <div class="presupuesto-item">
-        <span class="presupuesto-label color-ahorro">Ahorros (20%)</span>
-        <span class="presupuesto-valor color-ahorro" id="calc-val-ahorro">$0.00</span>
-      </div>
+    <div class="resumen-reparto">
+      <span id="reparto-suma-pct">Asignado: 0%</span>
+      <span id="reparto-restante-monto">Restante: $0.00</span>
     </div>
 
-    <button class="btn-limpiar btn-limpiar-503020" onclick="limpiar503020()">Limpiar</button>
+    <div class="presupuesto-resultados" id="lista-divisiones"></div>
+
+    <button type="button" class="btn-agregar" onclick="agregarDivision()">+ Agregar persona o parte</button>
+    <button class="btn-limpiar btn-limpiar-reparto" onclick="limpiarReparto()">Limpiar</button>
   </div>
 </div>
 
 <script>
+// --- VIBRACIÓN SUAVE ---
+function vibrar(ms = 15) {
+  if (navigator.vibrate) navigator.vibrate(ms);
+}
+
 // --- DETECCIÓN SILENCIOSA DE DISPOSITIVO ---
 function detectarDispositivo() {
   const ancho = window.innerWidth;
@@ -196,19 +310,19 @@ window.addEventListener("resize", detectarDispositivo);
 // --- PESTAÑAS ---
 function cambiarPestana(pestana) {
   const btnNormal = document.getElementById("tab-normal");
-  const btn503020 = document.getElementById("tab-503020");
+  const btnReparto = document.getElementById("tab-reparto");
   const secNormal = document.getElementById("seccion-normal");
-  const sec503020 = document.getElementById("seccion-503020");
+  const secReparto = document.getElementById("seccion-reparto");
 
   if (pestana === "normal") {
     btnNormal.classList.add("active");
-    btn503020.classList.remove("active");
+    btnReparto.classList.remove("active");
     secNormal.classList.remove("oculto");
-    sec503020.classList.add("oculto");
+    secReparto.classList.add("oculto");
   } else {
-    btn503020.classList.add("active");
+    btnReparto.classList.add("active");
     btnNormal.classList.remove("active");
-    sec503020.classList.remove("oculto");
+    secReparto.classList.remove("oculto");
     secNormal.classList.add("oculto");
   }
 }
@@ -242,6 +356,7 @@ function setTheme(mode) {
 }
 
 function rotarTema() {
+  vibrar(12);
   const actual = localStorage.getItem(THEME_KEY) || "auto";
   const siguiente = MODOS_TEMA[(MODOS_TEMA.indexOf(actual) + 1) % MODOS_TEMA.length];
   setTheme(siguiente);
@@ -253,6 +368,9 @@ mediaDark.addEventListener("change", () => {
 setTheme(localStorage.getItem(THEME_KEY) || "auto");
 
 // --- LÓGICA CALCULADORA NORMAL ---
+const HIST_KEY = "calc-historial-v1";
+let ultimoValorCopiable = "0.00";
+
 function leerNumero(id) {
   const raw = document.getElementById(id).value.replace(",", ".").trim();
   if (!raw) throw new Error("vacío");
@@ -262,7 +380,70 @@ function leerNumero(id) {
 }
 function formato(n) { return n.toLocaleString("es-PA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
+function ponerPct(valor) {
+  vibrar(10);
+  document.getElementById("pct").value = valor;
+}
+
+function copiarResultado() {
+  const texto = ultimoValorCopiable;
+  if (!texto) return;
+  vibrar(15);
+  const hint = document.getElementById("copiar-hint");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(() => {
+      hint.textContent = `Copiado: ${texto}`;
+      setTimeout(() => { hint.textContent = ""; }, 1600);
+    }).catch(() => {
+      hint.textContent = "No se pudo copiar";
+      setTimeout(() => { hint.textContent = ""; }, 1600);
+    });
+  }
+}
+
+function guardarHistorial(resumen, resultadoTexto, monto, pct) {
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch (e) { lista = []; }
+  lista.unshift({ resumen, resultadoTexto, monto, pct });
+  lista = lista.slice(0, 5);
+  localStorage.setItem(HIST_KEY, JSON.stringify(lista));
+  renderHistorial();
+}
+
+function borrarHistorial() {
+  vibrar(12);
+  localStorage.removeItem(HIST_KEY);
+  renderHistorial();
+}
+
+function renderHistorial() {
+  const cont = document.getElementById("historial-lista");
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch (e) { lista = []; }
+  if (!lista.length) {
+    cont.innerHTML = `<div class="historial-vacio">Sin cálculos recientes</div>`;
+    return;
+  }
+  cont.innerHTML = lista.map((item, idx) => `
+    <div class="historial-item" onclick="cargarHistorial(${idx})">
+      <span>${item.resumen}</span>
+      <strong>${item.resultadoTexto}</strong>
+    </div>
+  `).join("");
+}
+
+function cargarHistorial(idx) {
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch (e) { lista = []; }
+  const item = lista[idx];
+  if (!item) return;
+  vibrar(12);
+  document.getElementById("monto").value = item.monto;
+  document.getElementById("pct").value = item.pct;
+}
+
 function operar(tipo) {
+  vibrar(15);
   const totalEl = document.getElementById("total");
   const detalleEl = document.getElementById("detalle");
   let monto, pct;
@@ -280,44 +461,126 @@ function operar(tipo) {
   if (tipo === "cargo") {
     const restante = monto - partePorcentaje;
     const conSuma = monto + partePorcentaje;
-    totalEl.textContent = formato(partePorcentaje);
+    const resStr = formato(partePorcentaje);
+    ultimoValorCopiable = resStr;
+    totalEl.textContent = resStr;
     detalleEl.textContent = `${pct}% de ${formato(monto)} | Restante: ${formato(restante)} | Con +%: ${formato(conSuma)}`;
+    guardarHistorial(`${pct}% de ${formato(monto)}`, resStr, monto, pct);
     return;
   }
 
   const factor = tipo === "suma" ? 1 + pct / 100 : 1 - pct / 100;
   const total = monto * factor;
   const cambio = total - monto;
-  totalEl.textContent = formato(total);
+  const resStr = formato(total);
+  ultimoValorCopiable = resStr;
+  totalEl.textContent = resStr;
   detalleEl.textContent = `Factor: ×${+factor.toFixed(4)} | Cambio: ${cambio >= 0 ? "+" : ""}${formato(cambio)}`;
+  const signo = tipo === "suma" ? "+" : "-";
+  guardarHistorial(`${formato(monto)} ${signo}${pct}%`, resStr, monto, pct);
 }
 
 function limpiarNormal() {
+  vibrar(12);
   document.getElementById("monto").value = "";
   document.getElementById("pct").value = "";
   document.getElementById("total").textContent = "0.00";
+  ultimoValorCopiable = "0.00";
+  document.getElementById("copiar-hint").textContent = "";
   document.getElementById("detalle").textContent = "Factor: — | Cambio: —";
 }
 
-// --- LÓGICA 50/30/20 ---
-function actualizarCalculadora() {
-  const raw = document.getElementById("ingreso-503020").value.replace(",", ".").trim();
-  const ingreso = parseFloat(raw);
-  if (Number.isFinite(ingreso) && ingreso > 0) {
-    document.getElementById("calc-val-nec").textContent = "$" + formato(ingreso * 0.50);
-    document.getElementById("calc-val-ocio").textContent = "$" + formato(ingreso * 0.30);
-    document.getElementById("calc-val-ahorro").textContent = "$" + formato(ingreso * 0.20);
-  } else {
-    document.getElementById("calc-val-nec").textContent = "$0.00";
-    document.getElementById("calc-val-ocio").textContent = "$0.00";
-    document.getElementById("calc-val-ahorro").textContent = "$0.00";
-  }
+// --- DIVISIÓN EDITABLE POR PORCENTAJES ---
+let divisiones = [
+  { id: 1, nombre: "Persona / Parte 1", pct: 50 },
+  { id: 2, nombre: "Persona / Parte 2", pct: 30 },
+  { id: 3, nombre: "Persona / Parte 3", pct: 20 }
+];
+let nextDivId = 4;
+
+function renderDivisiones() {
+  const cont = document.getElementById("lista-divisiones");
+  cont.innerHTML = divisiones.map(d => `
+    <div class="presupuesto-item" data-id="${d.id}">
+      <input class="parte-nombre" type="text" value="${d.nombre.replace(/"/g, "&quot;")}" placeholder="Nombre o parte" oninput="actualizarNombreDiv(${d.id}, this.value)">
+      <div class="parte-pct-wrap">
+        <input class="parte-pct" type="number" inputmode="decimal" step="any" value="${d.pct}" oninput="actualizarPctDiv(${d.id}, this.value)">
+        <span>%</span>
+      </div>
+      <span class="presupuesto-valor" id="div-val-${d.id}">$0.00</span>
+      ${divisiones.length > 1 ? `<button type="button" class="btn-quitar" onclick="quitarDivision(${d.id})" title="Quitar">✕</button>` : ""}
+    </div>
+  `).join("");
+  actualizarReparto();
 }
 
-function limpiar503020() {
-  document.getElementById("ingreso-503020").value = "";
-  actualizarCalculadora();
+function actualizarNombreDiv(id, val) {
+  const item = divisiones.find(x => x.id === id);
+  if (item) item.nombre = val;
 }
+
+function actualizarPctDiv(id, val) {
+  const item = divisiones.find(x => x.id === id);
+  if (!item) return;
+  const limpio = String(val).replace(",", ".").trim();
+  const num = parseFloat(limpio);
+  item.pct = Number.isFinite(num) ? num : 0;
+  actualizarReparto();
+}
+
+function agregarDivision() {
+  vibrar(12);
+  divisiones.push({
+    id: nextDivId++,
+    nombre: `Parte ${divisiones.length + 1}`,
+    pct: 0
+  });
+  renderDivisiones();
+}
+
+function quitarDivision(id) {
+  if (divisiones.length <= 1) return;
+  vibrar(12);
+  divisiones = divisiones.filter(x => x.id !== id);
+  renderDivisiones();
+}
+
+function actualizarReparto() {
+  const raw = document.getElementById("ingreso-reparto").value.replace(",", ".").trim();
+  const ingreso = parseFloat(raw);
+  const montoBase = Number.isFinite(ingreso) && ingreso > 0 ? ingreso : 0;
+
+  let sumaPct = 0;
+  let sumaAsignada = 0;
+
+  divisiones.forEach(d => {
+    const pctVal = Number.isFinite(d.pct) ? d.pct : 0;
+    sumaPct += pctVal;
+    const parteMonto = montoBase * (pctVal / 100);
+    sumaAsignada += parteMonto;
+    const el = document.getElementById(`div-val-${d.id}`);
+    if (el) el.textContent = "$" + formato(parteMonto);
+  });
+
+  const restanteMonto = montoBase - sumaAsignada;
+  document.getElementById("reparto-suma-pct").textContent = `Asignado: ${+sumaPct.toFixed(2)}%`;
+  document.getElementById("reparto-restante-monto").textContent = `Restante: $${formato(restanteMonto)}`;
+}
+
+function limpiarReparto() {
+  vibrar(12);
+  document.getElementById("ingreso-reparto").value = "";
+  divisiones = [
+    { id: 1, nombre: "Persona / Parte 1", pct: 50 },
+    { id: 2, nombre: "Persona / Parte 2", pct: 30 },
+    { id: 3, nombre: "Persona / Parte 3", pct: 20 }
+  ];
+  nextDivId = 4;
+  renderDivisiones();
+}
+
+renderHistorial();
+renderDivisiones();
 </script>
 </body>
 </html>
