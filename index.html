@@ -12,50 +12,37 @@
     --bg: #f2f4f8; --card: #ffffff; --text: #1c1c1e; --text-soft: #636366;
     --label: #3a3a3c; --border: #c7c7cc; --accent: #007aff;
     --suma: #34c759; --resta: #ff3b30; --limpiar: #8e8e93;
-    --menu-bg: #ffffff;
   }
   body[data-theme="dark"] {
-    --bg: #1c1c1e; --card: #2c2c2e; --text: #f2f2f7; --text-soft: #aeaeb2; --label: #d1d1d6; --border: #3a3a3c; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #636366; --menu-bg: #2c2c2e;
+    --bg: #1c1c1e; --card: #2c2c2e; --text: #f2f2f7; --text-soft: #aeaeb2; --label: #d1d1d6; --border: #3a3a3c; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #636366;
   }
   body[data-theme="amoled"] {
-    --bg: #000000; --card: #0a0a0a; --text: #ffffff; --text-soft: #8e8e93; --label: #d1d1d6; --border: #1c1c1e; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #3a3a3c; --menu-bg: #000000;
+    --bg: #000000; --card: #0a0a0a; --text: #ffffff; --text-soft: #8e8e93; --label: #d1d1d6; --border: #1c1c1e; --accent: #0a84ff; --suma: #30d158; --resta: #ff453a; --limpiar: #3a3a3c;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); transition: background 0.25s, color 0.25s; overflow-x: hidden; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
-  
-  .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-  .overlay.active { opacity: 1; pointer-events: auto; }
-  .sidebar { position: fixed; top: 0; left: -280px; width: 280px; height: 100%; background: var(--menu-bg); z-index: 20; box-shadow: 2px 0 10px rgba(0,0,0,0.2); transition: left 0.3s ease; padding: calc(25px + env(safe-area-inset-top)) 20px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
-  .sidebar.open { left: 0; }
-  .sidebar h2 { margin: 0 0 10px 0; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
-  .menu-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 12px 15px; border-radius: 8px; font-size: 15px; font-weight: bold; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-  .submenu { display: none; flex-direction: column; gap: 6px; margin-top: 5px; padding-left: 10px; }
-  .submenu.active { display: flex; }
-  .submenu button { height: 40px; font-size: 14px; font-weight: 600; border-radius: 8px; text-align: left; padding: 0 15px; background: transparent; color: var(--text-soft); border: 1px solid transparent; cursor: pointer; transition: 0.2s; }
-  .submenu button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-  .pantalla { display: none; width: 100%; max-width: 400px; padding: calc(20px + env(safe-area-inset-top)) 18px 30px 18px; flex-direction: column; gap: 12px; z-index: 1; }
-  .pantalla.activa { display: flex; }
+  .pantalla { display: flex; width: 100%; max-width: 400px; padding: calc(20px + env(safe-area-inset-top)) 18px 30px 18px; flex-direction: column; gap: 12px; }
 
-  .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
-  .btn-menu { background: transparent; border: none; color: var(--text); font-size: 28px; cursor: pointer; padding: 0 10px 0 0; line-height: 1; }
-  h1 { font-size: 22px; margin: 0; color: var(--text); flex: 1; text-align: center; padding-right: 28px; }
+  .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 10px; }
+  h1 { font-size: 22px; margin: 0; color: var(--text); }
 
-  .device-badge {
-    align-self: center;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-soft);
+  .btn-tema {
     background: var(--card);
+    color: var(--text);
     border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 999px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
   }
 
   /* Pestañas */
-  .tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 6px; }
   .tabs button { flex: 1; padding: 10px; font-size: 14px; font-weight: bold; border-radius: 8px; background: var(--card); color: var(--text-soft); border: 1px solid var(--border); cursor: pointer; }
   .tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
@@ -88,13 +75,14 @@
   
   .oculto { display: none !important; }
 
-  /* --- AJUSTE PARA TABLET --- */
+  /* --- AJUSTE AUTOMÁTICO PARA TABLET --- */
   body.device-tablet .pantalla {
     max-width: 600px;
     padding: calc(28px + env(safe-area-inset-top)) 26px 40px 26px;
     gap: 16px;
   }
   body.device-tablet h1 { font-size: 28px; }
+  body.device-tablet .btn-tema { padding: 10px 16px; font-size: 15px; }
   body.device-tablet .tabs button { padding: 14px; font-size: 16px; }
   body.device-tablet label { font-size: 18px; }
   body.device-tablet input { height: 62px; font-size: 24px; padding: 0 16px; }
@@ -108,7 +96,7 @@
   body.device-tablet .presupuesto-label { font-size: 19px; }
   body.device-tablet .presupuesto-valor { font-size: 24px; }
 
-  /* --- AJUSTE PARA ESCRITORIO / NAVEGADOR AMPLIO --- */
+  /* --- AJUSTE AUTOMÁTICO PARA ESCRITORIO / NAVEGADOR AMPLIO --- */
   body.device-desktop { align-items: center; }
   body.device-desktop .pantalla {
     max-width: 660px;
@@ -121,32 +109,18 @@
   body.device-desktop h1 { font-size: 26px; }
   body.device-desktop input { height: 58px; font-size: 22px; }
   body.device-desktop .btn-suma,
-  body.device-tablet .btn-resta,
+  body.device-desktop .btn-resta,
   body.device-desktop .btn-cargo { height: 62px; font-size: 17px; }
   body.device-desktop .total { font-size: 40px; }
 </style>
 </head>
 <body data-theme="auto">
 
-<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
-<div class="sidebar" id="sidebar">
-  <h2>⚙️ Ajustes</h2>
-  <button class="menu-btn" onclick="toggleSubmenu()">🎨 Temas <span id="icono-flecha">▼</span></button>
-  <div class="submenu" id="submenu-temas">
-    <button data-mode="auto">🌗 Auto</button>
-    <button data-mode="light">☀️ Claro</button>
-    <button data-mode="dark">🌙 Oscuro</button>
-    <button data-mode="amoled">🖤 AMOLED</button>
-  </div>
-</div>
-
-<div class="pantalla activa" id="pantalla-principal">
+<div class="pantalla" id="pantalla-principal">
   <div class="header-top">
-    <button class="btn-menu" onclick="toggleMenu()">☰</button>
     <h1>Calculadora</h1>
+    <button class="btn-tema" id="btn-tema" onclick="rotarTema()">🌗 Auto</button>
   </div>
-
-  <div class="device-badge" id="device-badge">Modo: Detectando...</div>
 
   <div class="tabs">
     <button id="tab-normal" class="active" onclick="cambiarPestana('normal')">Porcentaje</button>
@@ -198,7 +172,7 @@
 </div>
 
 <script>
-// --- DETECCIÓN DE DISPOSITIVO Y PANTALLA ---
+// --- DETECCIÓN SILENCIOSA DE DISPOSITIVO ---
 function detectarDispositivo() {
   const ancho = window.innerWidth;
   const ua = navigator.userAgent || "";
@@ -207,79 +181,75 @@ function detectarDispositivo() {
   const esMovilUA = /Mobi|Android.*Mobile|iPhone|iPod/i.test(ua);
 
   let tipo = "mobile";
-  let etiqueta = "Celular";
-
-  if (esTabletUA || (esTactil && ancho >= 600 && ancho < 1024)) {
+  if (esTabletUA || (esTactil && ancho >= 600 && ancho < 1024) || (ancho >= 600 && ancho < 1024)) {
     tipo = "tablet";
-    etiqueta = "Tablet";
   } else if (!esMovilUA && ancho >= 1024) {
     tipo = "desktop";
-    etiqueta = "Navegador / PC";
-  } else if (ancho >= 600 && ancho < 1024) {
-    tipo = "tablet";
-    etiqueta = "Tablet";
   }
 
   document.body.classList.remove("device-mobile", "device-tablet", "device-desktop");
   document.body.classList.add(`device-${tipo}`);
-  document.body.setAttribute("data-device", tipo);
-
-  const badge = document.getElementById("device-badge");
-  if (badge) badge.textContent = `Vista: ${etiqueta} (${ancho}px)`;
 }
-
 detectarDispositivo();
 window.addEventListener("resize", detectarDispositivo);
 
-// --- MENÚ Y PESTAÑAS ---
-function toggleMenu() {
-  document.getElementById("sidebar").classList.toggle("open");
-  document.getElementById("overlay").classList.toggle("active");
-}
-function toggleSubmenu() {
-  const submenu = document.getElementById("submenu-temas");
-  const flecha = document.getElementById("icono-flecha");
-  submenu.classList.toggle("active");
-  flecha.textContent = submenu.classList.contains("active") ? "▲" : "▼";
-}
+// --- PESTAÑAS ---
 function cambiarPestana(pestana) {
   const btnNormal = document.getElementById("tab-normal");
   const btn503020 = document.getElementById("tab-503020");
   const secNormal = document.getElementById("seccion-normal");
   const sec503020 = document.getElementById("seccion-503020");
 
-  if (pestana === 'normal') {
-    btnNormal.classList.add('active');
-    btn503020.classList.remove('active');
-    secNormal.classList.remove('oculto');
-    sec503020.classList.add('oculto');
+  if (pestana === "normal") {
+    btnNormal.classList.add("active");
+    btn503020.classList.remove("active");
+    secNormal.classList.remove("oculto");
+    sec503020.classList.add("oculto");
   } else {
-    btn503020.classList.add('active');
-    btnNormal.classList.remove('active');
-    sec503020.classList.remove('oculto');
-    secNormal.classList.add('oculto');
+    btn503020.classList.add("active");
+    btnNormal.classList.remove("active");
+    sec503020.classList.remove("oculto");
+    secNormal.classList.add("oculto");
   }
 }
 
-// --- TEMAS ---
+// --- TEMAS (BOTÓN ÚNICO EN CABECERA) ---
 const THEME_KEY = "calc-theme";
-const themeMeta = document.querySelector('meta[name="theme-color"]');
-const buttons = document.querySelectorAll(".submenu button");
-const mediaDark = window.matchMedia("(prefers-color-scheme: dark)");
+const MODOS_TEMA = ["auto", "light", "dark", "amoled"];
+const ETIQUETAS_TEMA = {
+  auto: "🌗 Auto",
+  light: "☀️ Claro",
+  dark: "🌙 Oscuro",
+  amoled: "🖤 AMOLED"
+};
 const THEME_COLORS = { light: "#f2f4f8", dark: "#1c1c1e", amoled: "#000000" };
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const mediaDark = window.matchMedia("(prefers-color-scheme: dark)");
 
 function applyTheme(mode) {
-  let effective = mode;
-  if (mode === "auto") { effective = mediaDark.matches ? "dark" : "light"; }
+  const effective = mode === "auto" ? (mediaDark.matches ? "dark" : "light") : mode;
   const color = THEME_COLORS[effective] || "#f2f4f8";
   document.body.setAttribute("data-theme", effective);
   document.documentElement.style.backgroundColor = color;
   if (themeMeta) themeMeta.setAttribute("content", color);
-  buttons.forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+  const btnTema = document.getElementById("btn-tema");
+  if (btnTema) btnTema.textContent = ETIQUETAS_TEMA[mode] || "🌗 Auto";
 }
-function setTheme(mode) { localStorage.setItem(THEME_KEY, mode); applyTheme(mode); }
-buttons.forEach(b => { b.addEventListener("click", () => setTheme(b.dataset.mode)); });
-mediaDark.addEventListener("change", () => { const saved = localStorage.getItem(THEME_KEY) || "auto"; if (saved === "auto") applyTheme("auto"); });
+
+function setTheme(mode) {
+  localStorage.setItem(THEME_KEY, mode);
+  applyTheme(mode);
+}
+
+function rotarTema() {
+  const actual = localStorage.getItem(THEME_KEY) || "auto";
+  const siguiente = MODOS_TEMA[(MODOS_TEMA.indexOf(actual) + 1) % MODOS_TEMA.length];
+  setTheme(siguiente);
+}
+
+mediaDark.addEventListener("change", () => {
+  if ((localStorage.getItem(THEME_KEY) || "auto") === "auto") applyTheme("auto");
+});
 setTheme(localStorage.getItem(THEME_KEY) || "auto");
 
 // --- LÓGICA CALCULADORA NORMAL ---
