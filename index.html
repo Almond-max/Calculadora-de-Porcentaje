@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#f2f4f8">
 <meta name="color-scheme" content="light dark">
 <title>Calculadora de Porcentajes</title>
-<link rel="manifest" href="manifest.json">
 <style>
   :root {
     --bg: #f2f4f8; --card: #ffffff; --text: #1c1c1e; --text-soft: #636366;
@@ -21,20 +20,19 @@
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); transition: background 0.25s, color 0.25s; overflow-x: hidden; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); overflow-x: hidden; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
 
   .pantalla { display: flex; width: 100%; max-width: 420px; padding: calc(20px + env(safe-area-inset-top)) 18px 34px 18px; flex-direction: column; gap: 12px; }
-
-  .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 10px; }
-  h1 { font-size: 22px; margin: 0; color: var(--text); }
+  .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  h1 { font-size: 22px; margin: 0; }
 
   .btn-tema {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
-    padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
   }
 
-  .tabs { display: flex; gap: 6px; margin-bottom: 6px; }
+  .tabs { display: flex; gap: 6px; }
   .tabs button { flex: 1; padding: 10px 6px; font-size: 13px; font-weight: bold; border-radius: 8px; background: var(--card); color: var(--text-soft); border: 1px solid var(--border); cursor: pointer; }
   .tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
@@ -43,15 +41,10 @@
     width: 100%; height: 50px; font-size: 19px; padding: 0 12px;
     border: 1px solid var(--border); border-radius: 10px; background: var(--card); color: var(--text); outline: none;
   }
-  input.campo-activo { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
-  input:focus, select:focus { border-color: var(--accent); }
-  input::placeholder { color: var(--text-soft); }
+  input.campo-activo { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.25); }
 
-  .chips-pct { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-  .chip-pct {
-    flex: 1; min-width: 52px; padding: 8px 6px; font-size: 13px; font-weight: 700;
-    border-radius: 8px; background: var(--card); color: var(--text); border: 1px solid var(--border); cursor: pointer;
-  }
+  .chips-pct { display: flex; gap: 6px; margin-top: 8px; }
+  .chip-pct { flex: 1; padding: 8px 6px; font-size: 13px; font-weight: 700; border-radius: 8px; background: var(--card); color: var(--text); border: 1px solid var(--border); cursor: pointer; }
 
   .acciones-pct { display: flex; gap: 8px; margin-top: 12px; }
   .btn-suma, .btn-resta, .btn-cargo { flex: 1; height: 52px; font-size: 14px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; }
@@ -59,65 +52,40 @@
   .btn-resta { background: var(--resta); }
   .btn-cargo { background: var(--accent); }
   .btn-limpiar { width: 100%; height: 46px; font-size: 15px; font-weight: bold; border: none; border-radius: 10px; color: #fff; cursor: pointer; background: var(--limpiar); margin-top: 8px; }
-  button:active { opacity: 0.8; }
 
-  .total { font-size: 34px; font-weight: bold; text-align: center; color: var(--text); padding: 6px 0 2px 0; cursor: pointer; }
+  .total { font-size: 34px; font-weight: bold; text-align: center; padding: 8px 0 2px 0; cursor: pointer; }
   .copiar-hint { font-size: 12px; text-align: center; color: var(--accent); min-height: 16px; font-weight: 600; }
   .detalle { font-size: 13px; text-align: center; color: var(--text-soft); line-height: 1.4; }
 
-  .numpad-toggle {
-    width: 100%; margin-top: 8px; padding: 8px; border-radius: 8px;
-    border: 1px solid var(--border); background: var(--card); color: var(--text-soft);
-    font-size: 12px; font-weight: 700; cursor: pointer;
-  }
+  .numpad-toggle { width: 100%; margin-top: 8px; padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text-soft); font-size: 12px; font-weight: 700; cursor: pointer; }
   .numpad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
-  .numpad button {
-    height: 48px; border-radius: 12px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer;
-  }
+  .numpad button { height: 48px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer; }
   .numpad .key-c { color: var(--resta); }
   .numpad .key-ok { background: var(--accent); color: #fff; border-color: var(--accent); }
 
   .historial-box { margin-top: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
   .historial-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--text-soft); }
-  .btn-mini { background: transparent; border: none; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 4px; }
+  .btn-mini { background: transparent; border: none; color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; }
   .historial-lista { display: flex; flex-direction: column; gap: 6px; }
-  .historial-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--bg); cursor: pointer; }
+  .historial-item { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--bg); cursor: pointer; }
   .historial-vacio { font-size: 12px; color: var(--text-soft); text-align: center; padding: 6px 0; }
 
-  .paquete-bar { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+  .paquete-bar { display: flex; gap: 8px; align-items: center; }
   .paquete-bar select { flex: 1; height: 44px; font-size: 14px; font-weight: 600; }
-  .btn-lapiz {
-    width: 46px; height: 44px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); font-size: 17px; cursor: pointer;
-  }
-  .resumen-reparto {
-    display: flex; justify-content: space-between; gap: 8px; margin-top: 10px;
-    font-size: 13px; color: var(--text-soft); background: var(--card);
-    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-  }
+  .btn-lapiz { width: 46px; height: 44px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 17px; cursor: pointer; }
+  .resumen-reparto { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; color: var(--text-soft); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
   .presupuesto-resultados { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-  .presupuesto-item {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    background: var(--card); padding: 10px; border-radius: 10px; border: 1px solid var(--border);
-  }
+  .presupuesto-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--card); padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
   .parte-nombre { flex: 1.3; min-width: 0; height: 38px; font-size: 14px; padding: 0 8px; border-radius: 8px; }
-  .parte-pct-wrap { display: flex; align-items: center; gap: 4px; }
   .parte-pct { width: 64px; height: 38px; font-size: 15px; font-weight: 700; text-align: center; padding: 0 4px; border-radius: 8px; }
   .presupuesto-valor { font-size: 16px; font-weight: bold; min-width: 74px; text-align: right; }
-  .btn-quitar { background: transparent; border: none; color: var(--resta); font-size: 18px; font-weight: bold; cursor: pointer; padding: 0 4px; }
-  .btn-agregar {
-    width: 100%; height: 44px; font-size: 14px; font-weight: bold; border-radius: 10px;
-    border: 1px dashed var(--accent); background: transparent; color: var(--accent); cursor: pointer; margin-top: 8px;
-  }
+  .btn-quitar { background: transparent; border: none; color: var(--resta); font-size: 18px; font-weight: bold; cursor: pointer; }
+  .btn-agregar { width: 100%; height: 44px; font-size: 14px; font-weight: bold; border-radius: 10px; border: 1px dashed var(--accent); background: transparent; color: var(--accent); cursor: pointer; margin-top: 8px; }
   .estado-guardado { font-size: 12px; text-align: center; color: var(--suma); min-height: 16px; font-weight: 600; margin-top: 4px; }
 
   .fila-dos { display: flex; gap: 8px; }
   .fila-dos > div { flex: 1; }
-  .cuotas-resumen {
-    margin-top: 12px; background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
-  }
+  .cuotas-resumen { margin-top: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
   .cuota-principal { text-align: center; }
   .cuota-principal span { display: block; font-size: 13px; color: var(--text-soft); }
   .cuota-principal strong { font-size: 32px; color: var(--accent); }
@@ -128,19 +96,18 @@
 </head>
 <body data-theme="auto">
 
-<div class="pantalla" id="pantalla-principal">
+<div class="pantalla">
   <div class="header-top">
     <h1>Calculadora</h1>
-    <button class="btn-tema" id="btn-tema" onclick="rotarTema()">🌗 Auto</button>
+    <button type="button" class="btn-tema" id="btn-tema">🌗 Auto</button>
   </div>
 
   <div class="tabs">
-    <button id="tab-normal" class="active" onclick="cambiarPestana('normal')">Porcentaje</button>
-    <button id="tab-reparto" onclick="cambiarPestana('reparto')">Dividendos</button>
-    <button id="tab-cuotas" onclick="cambiarPestana('cuotas')">Cuotas</button>
+    <button type="button" id="tab-normal" class="active" data-tab="normal">Porcentaje</button>
+    <button type="button" id="tab-reparto" data-tab="reparto">Dividendos</button>
+    <button type="button" id="tab-cuotas" data-tab="cuotas">Cuotas</button>
   </div>
 
-  <!-- PESTAÑA 1: PORCENTAJE -->
   <div id="seccion-normal">
     <label for="monto">Precio original / Monto:</label>
     <input id="monto" type="text" inputmode="decimal" placeholder="Ej. 100">
@@ -149,26 +116,284 @@
     <input id="pct" type="text" inputmode="decimal" placeholder="Ej. 10 o 15">
 
     <div class="chips-pct">
-      <button type="button" class="chip-pct" onclick="ponerPct(5)">5%</button>
-      <button type="button" class="chip-pct" onclick="ponerPct(10)">10%</button>
-      <button type="button" class="chip-pct" onclick="ponerPct(15)">15%</button>
-      <button type="button" class="chip-pct" onclick="ponerPct(20)">20%</button>
+      <button type="button" class="chip-pct" data-pct="5">5%</button>
+      <button type="button" class="chip-pct" data-pct="10">10%</button>
+      <button type="button" class="chip-pct" data-pct="15">15%</button>
+      <button type="button" class="chip-pct" data-pct="20">20%</button>
     </div>
 
     <div class="acciones-pct">
-      <button class="btn-suma" onclick="operar('suma')">Sumar (+)</button>
-      <button class="btn-resta" onclick="operar('resta')">Restar (-)</button>
-      <button class="btn-cargo" onclick="operar('cargo')">Sacar %</button>
+      <button type="button" class="btn-suma" data-op="suma">Sumar (+)</button>
+      <button type="button" class="btn-resta" data-op="resta">Restar (-)</button>
+      <button type="button" class="btn-cargo" data-op="cargo">Sacar %</button>
     </div>
 
-    <button type="button" class="numpad-toggle" id="btn-toggle-numpad" onclick="toggleNumpad()">Teclado numérico: Oculto</button>
+    <button type="button" class="numpad-toggle" id="btn-toggle-numpad">Teclado numérico: Oculto</button>
     <div class="numpad oculto" id="numpad">
-      <button type="button" onclick="numInput('7')">7</button>
-      <button type="button" onclick="numInput('8')">8</button>
-      <button type="button" onclick="numInput('9')">9</button>
-      <button type="button" class="key-c" onclick="numClear()">C</button>
-      <button type="button" onclick="numInput('4')">4</button>
-      <button type="button" onclick="numInput('5')">5</button>
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" class="key-c" data-action="clear">C</button>
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" data-action="back">⌫</button>
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" class="key-ok" data-op="resta">-%</button>
+      <button type="button" data-key="00">00</button>
+      <button type="button" data-key="0">0</button>
+      <button type="button" data-key=".">.</button>
+      <button type="button" class="key-ok" data-op="suma">+%</button>
+    </div>
+
+    <button type="button" class="btn-limpiar" id="btn-limpiar-normal">Limpiar</button>
+
+    <div class="total" id="total">0.00</div>
+    <div class="copiar-hint" id="copiar-hint"></div>
+    <div class="detalle" id="detalle">Ahorro / Cambio: — | Factor: —</div>
+
+    <div class="historial-box">
+      <div class="historial-header">
+        <span>Últimos cálculos</span>
+        <button type="button" class="btn-mini" id="btn-borrar-hist">Borrar</button>
+      </div>
+      <div class="historial-lista" id="historial-lista"></div>
+    </div>
+  </div>
+
+  <div id="seccion-reparto" class="oculto">
+    <div class="paquete-bar">
+      <select id="select-paquete"></select>
+      <button type="button" class="btn-lapiz" id="btn-lapiz" title="Guardar paquete">✏️</button>
+    </div>
+
+    <label for="ingreso-reparto">Monto Total ($):</label>
+    <input id="ingreso-reparto" type="number" inputmode="decimal" step="any" placeholder="Ej. 1000">
+
+    <div class="resumen-reparto">
+      <span id="reparto-suma-pct">Asignado: 0%</span>
+      <span id="reparto-restante-monto">Restante: $0.00</span>
+    </div>
+
+    <div class="presupuesto-resultados" id="lista-divisiones"></div>
+
+    <button type="button" class="btn-agregar" id="btn-agregar-div">+ Agregar dividendo</button>
+    <button type="button" class="btn-limpiar" id="btn-limpiar-reparto">Limpiar</button>
+    <div class="estado-guardado" id="estado-guardado"></div>
+  </div>
+
+  <div id="seccion-cuotas" class="oculto">
+    <label for="cuota-monto">Monto a financiar ($):</label>
+    <input id="cuota-monto" type="number" inputmode="decimal" step="any" placeholder="Ej. 350">
+
+    <div class="fila-dos">
+      <div>
+        <label for="cuota-meses">Cuotas (meses):</label>
+        <input id="cuota-meses" type="number" inputmode="numeric" min="1" step="1" value="6">
+      </div>
+      <div>
+        <label for="cuota-interes">Interés mensual (%):</label>
+        <input id="cuota-interes" type="number" inputmode="decimal" step="any" value="0">
+      </div>
+    </div>
+
+    <div class="chips-pct">
+      <button type="button" class="chip-pct" data-meses="3">3m</button>
+      <button type="button" class="chip-pct" data-meses="6">6m</button>
+      <button type="button" class="chip-pct" data-meses="12">12m</button>
+      <button type="button" class="chip-pct" data-meses="24">24m</button>
+    </div>
+
+    <div class="cuotas-resumen">
+      <div class="cuota-principal">
+        <span>Pago mensual estimado</span>
+        <strong id="cuota-mensual">$0.00</strong>
+      </div>
+      <div class="cuota-fila"><span>Total a pagar:</span><strong id="cuota-total">$0.00</strong></div>
+      <div class="cuota-fila"><span>Interés total:</span><strong id="cuota-interes-total">$0.00</strong></div>
+    </div>
+
+    <button type="button" class="btn-limpiar" id="btn-limpiar-cuotas">Limpiar</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  function storageGet(k, def) {
+    try { const v = localStorage.getItem(k); return v === null ? def : v; } catch (e) { return def; }
+  }
+  function storageSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function formato(n) {
+    return Number(n || 0).toLocaleString("es-PA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // Pestañas
+  function cambiarPestana(pestana) {
+    ["normal", "reparto", "cuotas"].forEach(p => {
+      document.getElementById("tab-" + p).classList.toggle("active", p === pestana);
+      document.getElementById("seccion-" + p).classList.toggle("oculto", p !== pestana);
+    });
+  }
+  document.querySelectorAll(".tabs button[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => cambiarPestana(btn.dataset.tab));
+  });
+
+  // Temas
+  const THEME_KEY = "calc-theme";
+  const MODOS_TEMA = ["auto", "light", "dark", "amoled"];
+  const ETIQUETAS_TEMA = { auto: "🌗 Auto", light: "☀️ Claro", dark: "🌙 Oscuro", amoled: "🖤 AMOLED" };
+  const mediaDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
+
+  function applyTheme(mode) {
+    const eff = mode === "auto" ? (mediaDark.matches ? "dark" : "light") : mode;
+    document.body.setAttribute("data-theme", eff);
+    document.getElementById("btn-tema").textContent = ETIQUETAS_TEMA[mode] || "🌗 Auto";
+  }
+  applyTheme(storageGet(THEME_KEY, "auto"));
+  document.getElementById("btn-tema").addEventListener("click", () => {
+    const actual = storageGet(THEME_KEY, "auto");
+    const sig = MODOS_TEMA[(MODOS_TEMA.indexOf(actual) + 1) % MODOS_TEMA.length];
+    storageSet(THEME_KEY, sig);
+    applyTheme(sig);
+  });
+
+  // Porcentaje + Numpad
+  const inputMonto = document.getElementById("monto");
+  const inputPct = document.getElementById("pct");
+  let campoActivo = inputMonto;
+  let numpadVisible = false;
+  let ultimoValor = "0.00";
+
+  function marcarCampo(el) {
+    campoActivo = el;
+    inputMonto.classList.toggle("campo-activo", el === inputMonto);
+    inputPct.classList.toggle("campo-activo", el === inputPct);
+  }
+  [inputMonto, inputPct].forEach(el => {
+    el.addEventListener("click", () => marcarCampo(el));
+    el.addEventListener("focus", () => marcarCampo(el));
+  });
+  marcarCampo(inputMonto);
+
+  document.getElementById("btn-toggle-numpad").addEventListener("click", () => {
+    const pad = document.getElementById("numpad");
+    numpadVisible = pad.classList.toggle("oculto") === false;
+    document.getElementById("btn-toggle-numpad").textContent = numpadVisible
+      ? "Teclado numérico: Visible"
+      : "Teclado numérico: Oculto";
+    [inputMonto, inputPct].forEach(el => {
+      el.readOnly = numpadVisible;
+      el.setAttribute("inputmode", numpadVisible ? "none" : "decimal");
+    });
+  });
+
+  document.querySelectorAll("#numpad button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = campoActivo || inputMonto;
+      if (btn.dataset.key) {
+        if (btn.dataset.key === "." && target.value.includes(".")) return;
+        target.value = (target.value || "") + btn.dataset.key;
+      } else if (btn.dataset.action === "back") {
+        target.value = target.value.slice(0, -1);
+      } else if (btn.dataset.action === "clear") {
+        target.value = "";
+      } else if (btn.dataset.op) {
+        operar(btn.dataset.op);
+      }
+    });
+  });
+
+  document.querySelectorAll("#seccion-normal .chip-pct[data-pct]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      inputPct.value = btn.dataset.pct;
+      marcarCampo(inputPct);
+    });
+  });
+
+  const HIST_KEY = "calc-historial-v1";
+  function leerHist() {
+    try { const d = JSON.parse(storageGet(HIST_KEY, "[]")); return Array.isArray(d) ? d : []; } catch (e) { return []; }
+  }
+  function renderHist() {
+    const cont = document.getElementById("historial-lista");
+    const lista = leerHist();
+    if (!lista.length) { cont.innerHTML = '<div class="historial-vacio">Sin cálculos recientes</div>'; return; }
+    cont.innerHTML = lista.map((it, i) => `<div class="historial-item" data-i="${i}"><span>${it.resumen}</span><strong>${it.resultado}</strong></div>`).join("");
+    cont.querySelectorAll(".historial-item").forEach(row => {
+      row.addEventListener("click", () => {
+        const item = lista[Number(row.dataset.i)];
+        if (!item) return;
+        inputMonto.value = item.monto;
+        inputPct.value = item.pct;
+      });
+    });
+  }
+  document.getElementById("btn-borrar-hist").addEventListener("click", () => { storageSet(HIST_KEY, "[]"); renderHist(); });
+
+  function operar(tipo) {
+    const monto = parseFloat(String(inputMonto.value || "").replace(",", ".").trim());
+    const pct = parseFloat(String(inputPct.value || "").replace(",", ".").trim());
+    const totalEl = document.getElementById("total");
+    const detEl = document.getElementById("detalle");
+    if (!Number.isFinite(monto) || !Number.isFinite(pct)) {
+      totalEl.textContent = "Error";
+      detEl.textContent = "Ingresa monto y porcentaje válidos.";
+      return;
+    }
+    const parte = monto * (pct / 100);
+    if (tipo === "cargo") {
+      const res = formato(parte);
+      ultimoValor = res; totalEl.textContent = res;
+      detEl.textContent = `Parte: ${res} | Con -%: ${formato(monto - parte)} | Con +%: ${formato(monto + parte)}`;
+    } else {
+      const factor = tipo === "suma" ? 1 + pct / 100 : 1 - pct / 100;
+      const total = monto * factor;
+      const res = formato(total);
+      ultimoValor = res; totalEl.textContent = res;
+      const diff = total - monto;
+      detEl.textContent = `${diff < 0 ? "Ahorras" : "Cambio"}: ${diff >= 0 ? "+" : ""}${formato(diff)} | Factor: ×${+factor.toFixed(4)}`;
+    }
+    const lista = leerHist();
+    lista.unshift({ resumen: `${formato(monto)} ${tipo === "suma" ? "+" : tipo === "resta" ? "-" : "de "}${pct}%`, resultado: ultimoValor, monto, pct });
+    storageSet(HIST_KEY, JSON.stringify(lista.slice(0, 5)));
+    renderHist();
+  }
+  document.querySelectorAll("#seccion-normal button[data-op]").forEach(btn => {
+    btn.addEventListener("click", () => operar(btn.dataset.op));
+  });
+
+  document.getElementById("btn-limpiar-normal").addEventListener("click", () => {
+    inputMonto.value = ""; inputPct.value = "";
+    ultimoValor = "0.00";
+    document.getElementById("total").textContent = "0.00";
+    document.getElementById("copiar-hint").textContent = "";
+    document.getElementById("detalle").textContent = "Ahorro / Cambio: — | Factor: —";
+  });
+
+  document.getElementById("total").addEventListener("click", () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ultimoValor).then(() => {
+        const h = document.getElementById("copiar-hint");
+        h.textContent = "Copiado: " + ultimoValor;
+        setTimeout(() => { h.textContent = ""; }, 1500);
+      }).catch(() => {});
+    }
+  });
+
+  // Dividendos
+  const PAQUETES_KEY = "calc-paquetes-v1";
+  let nextId = 1;
+  let divisiones = [{ id: nextId++, nombre: "", pct: 0 }, { id: nextId++, nombre: "", pct: 0 }];
+
+  function leerPaquetes() {
+    try { const d = JSON.parse(storageGet(PAQUETES_KEY, "{}")); return d && typeof d === "object" ? d : {}; } catch (e) { return {}; }
+  }
+  function renderSelectPaquetes(selVal = "manual") {
+    const sel = document.getElementById("select-paqueon>
       <button type="button" onclick="numInput('6')">6</button>
       <button type="button" onclick="numBack()">⌫</button>
       <button type="button" onclick="numInput('1')">1</button>
