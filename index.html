@@ -115,7 +115,8 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
 <input id="d-tot" type="number" step="any" placeholder="1000">
 <div id="d-sum" class="det">Asignado: 0% | Restante: $0.00</div>
 <div id="d-list"></div>
-<button id="d-add" class="ac full" type="button">+ Agregar dividendo</button>
+<button id="d-add" class="ac full" type="button">+ Agregar parte</button>
+<button id="d-copy" class="ok full" type="button">Copiar reparto</button>
 <button id="d-clr" class="mu full" type="button">Limpiar</button>
 </section>
 <section id="p-cuo" class="hidden">
@@ -132,7 +133,7 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
 </main>
 <nav class="tabs" aria-label="Modos">
 <button id="t-pct" class="active" type="button">Porcentaje</button>
-<button id="t-div" type="button">Dividendos</button>
+<button id="t-div" type="button">Reparto</button>
 <button id="t-cuo" type="button">Cuotas</button>
 </nav>
 
@@ -406,6 +407,29 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
   });
   on("d-clr", () => { $("pkg-sel").value = ""; $("pkg-name").value = ""; });
   pintar();
+
+  on("d-copy", () => {
+    const total = toNum($("d-tot").value) || 0;
+    const texto = ["Reparto de $" + fmt(total)].concat(
+      partes.map((x) => x.nombre + " (" + x.pct + "%): $" + fmt(total * x.pct / 100))
+    ).join("\n");
+    const aviso = (ok) => {
+      $("d-copy").textContent = ok ? "Copiado ✅" : "No se pudo copiar";
+      setTimeout(() => { $("d-copy").textContent = "Copiar reparto"; }, 1500);
+    };
+    const respaldo = () => {
+      const a = document.createElement("textarea");
+      a.value = texto;
+      document.body.appendChild(a);
+      a.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      a.remove();
+      aviso(ok);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(texto).then(() => aviso(true), respaldo);
+    else respaldo();
+  });
 
   // Cuotas
   function cuotas() {
