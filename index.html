@@ -74,6 +74,9 @@ input,select{height:40px}
 .pad [data-k="0"],.pad [data-k="."]{grid-column:span 2}
 summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
 #h-box.hidden{display:none}
+/* Barra flotante */
+.tabs{left:50%;right:auto;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 48px);max-width:360px;padding:5px;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.tabs button{border:0;border-radius:24px;padding:9px 6px;background:transparent}
 </style>
 </head>
 <body data-theme="auto">
