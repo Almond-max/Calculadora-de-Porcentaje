@@ -224,6 +224,7 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
   // Con el pad visible no sale el teclado del teléfono
   function verPad() {
     ["pad", "pad2"].forEach((id) => $(id).classList.toggle("hidden", !padOn));
+    ["b-clr-pct", "c-clr"].forEach((id) => $(id).classList.toggle("hidden", padOn));
     [inputM, inputP, $("c-m"), $("c-n"), $("c-i")].forEach((el) => { el.readOnly = padOn; el.blur(); });
   }
   verPad();
@@ -439,6 +440,13 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
     };
     if (navigator.clipboard) navigator.clipboard.writeText(texto).then(() => aviso(true), respaldo);
     else respaldo();
+  });
+
+  // La C del pad limpia todo
+  document.querySelector('#pad [data-k="C"]').addEventListener("click", () => $("b-clr-pct").click());
+  document.querySelector('#pad2 [data-k="C"]').addEventListener("click", () => {
+    $("c-clr").click();
+    $("c-m").click();
   });
 
   // Cuotas
