@@ -125,12 +125,16 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
 <section id="p-cuo" class="hidden">
 <label for="c-m">Monto a financiar ($)</label>
 <input id="c-m" type="text" inputmode="decimal" step="any" placeholder="350">
+<label for="c-a">Abono ($)</label>
+<input id="c-a" type="text" inputmode="decimal" placeholder="0">
+<label for="c-u">Pagar por</label>
+<select id="c-u"><option value="mes">Meses</option><option value="quincena">Quincenas</option><option value="semana">Semanas</option><option value="día">Días</option></select>
 <div class="row">
-<div class="col"><label for="c-n">Meses</label><input id="c-n" type="text" inputmode="decimal" min="1" value="6"></div>
-<div class="col"><label for="c-i">Interés mensual (%)</label><input id="c-i" type="text" inputmode="decimal" step="any" value="0"></div>
+<div class="col"><label for="c-n" id="c-nl">Cantidad de pagos</label><input id="c-n" type="text" inputmode="decimal" min="1" value="6"></div>
+<div class="col"><label for="c-i" id="c-il">Interés por mes (%)</label><input id="c-i" type="text" inputmode="decimal" step="any" value="0"></div>
 </div>
 <div id="c-out" class="total">$0.00</div>
-<div id="c-det" class="det">Total: $0.00 | Interés: $0.00</div>
+<div id="c-det" class="det">Saldo: $0.00 | Total: $0.00 | Interés: $0.00</div>
 <button id="b-pad2" class="mu full" type="button">Mostrar / ocultar pad</button>
 <div id="pad2" class="pad hidden">
 <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="C">C</button>
@@ -225,7 +229,7 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
   function verPad() {
     ["pad", "pad2"].forEach((id) => $(id).classList.toggle("hidden", !padOn));
     ["b-clr-pct", "c-clr"].forEach((id) => $(id).classList.toggle("hidden", padOn));
-    [inputM, inputP, $("c-m"), $("c-n"), $("c-i")].forEach((el) => { el.readOnly = padOn; el.blur(); });
+    [inputM, inputP, $("c-m"), $("c-a"), $("c-n"), $("c-i")].forEach((el) => { el.readOnly = padOn; el.blur(); });
   }
   verPad();
   on("b-pad", () => {
@@ -451,7 +455,8 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
 
   // Cuotas
   function cuotas() {
-    const m = toNum($("c-m").value) || 0;
+    const abono = toNum($("c-a").value) || 0;
+    const m = Math.max(0, (toNum($("c-m").value) || 0) - abono);
     const n = Math.floor(toNum($("c-n").value)) || 0;
     const i = (toNum($("c-i").value) || 0) / 100;
     let cuota = 0;
@@ -459,20 +464,26 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
       cuota = i > 0 ? m * i / (1 - Math.pow(1 + i, -n)) : m / n;
     }
     const total = cuota * (n > 0 ? n : 0);
-    $("c-out").textContent = "$" + fmt(cuota);
-    $("c-det").textContent = "Total: $" + fmt(total) +
+    $("c-out").textContent = "$" + fmt(cuota) + " por " + $("c-u").value;
+    $("c-det").textContent = "Saldo: $" + fmt(m) + " | Total: $" + fmt(total) +
       " | Interés: $" + fmt(total > 0 ? total - m : 0);
   }
-  ["c-m", "c-n", "c-i"].forEach((id) => on(id, cuotas, "input"));
+  ["c-m", "c-a", "c-n", "c-i"].forEach((id) => on(id, cuotas, "input"));
+  on("c-u", () => {
+    $("c-il").textContent = "Interés por " + $("c-u").value + " (%)";
+    cuotas();
+  }, "change");
+  cuotas();
+
   // Pad de cuotas
   let campo = $("c-m");
   let nuevo = true; // la primera tecla reemplaza el valor que había
-  ["c-m", "c-n", "c-i"].forEach((id) => {
+  ["c-m", "c-a", "c-n", "c-i"].forEach((id) => {
     const el = $(id);
     el.addEventListener("click", () => {
       campo = el;
       nuevo = true;
-      ["c-m", "c-n", "c-i"].forEach((x) => $(x).classList.toggle("active-field", x === id));
+      ["c-m", "c-a", "c-n", "c-i"].forEach((x) => $(x).classList.toggle("active-field", x === id));
     });
   });
   $("c-m").classList.add("active-field");
@@ -495,6 +506,7 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
 
   on("c-clr", () => {
     $("c-m").value = "";
+    $("c-a").value = "";
     $("c-n").value = 6;
     $("c-i").value = 0;
     cuotas();
