@@ -39,6 +39,7 @@ button{cursor:pointer}button:active{opacity:.82}
 .div-row input[type="text"]{flex:1.2;min-width:0;height:38px;font-size:14px}
 .div-row input[type="number"]{width:68px;height:38px;font-size:15px;text-align:center;padding:0 4px}
 .div-del{background:transparent;border:0;color:var(--bad);font-size:18px;font-weight:700;padding:0 4px}
+.h-item{width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)}
 .hidden{display:none}
 body{min-height:100vh}
 
@@ -62,30 +63,33 @@ input,select{height:40px}
 .row button,.pad button{height:40px}
 .full{height:36px}
 .total{font-size:28px;padding:4px 0}
-#p-pct:not(.hidden){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-content:start}
-#p-pct>*{grid-column:1}
-#p-pct>.pad,#p-pct>#out,#p-pct>#det,#p-pct>#b-clr-pct{grid-column:2}
-#p-pct>#out{grid-row:1/3;align-self:end}
-#p-pct>#det{grid-row:3}
-#p-pct>#b-clr-pct{grid-row:4}
-#p-pct>.pad{grid-row:5/span 4}
-#p-pct>.pad.hidden{display:none}
+#p-pct:not(.hidden){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}
+.tabs button{padding:8px}
 }
+.tabs{position:fixed;left:0;right:0;bottom:0;justify-content:center;background:var(--bg);border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.tabs button{max-width:220px}
+.app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.chips{display:flex;gap:6px;margin-top:8px}
+.chips button{flex:1;height:38px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700}
+.pad [data-k="0"],.pad [data-k="."]{grid-column:span 2}
+summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
+#h-box.hidden{display:none}
 </style>
 </head>
 <body data-theme="auto">
 <main class="app">
 <header class="top"><h1>Calculadora</h1><button id="btn-tema" type="button">🌗 Auto</button></header>
-<nav class="tabs" aria-label="Modos">
-<button id="t-pct" class="active" type="button">Porcentaje</button>
-<button id="t-div" type="button">Dividendos</button>
-<button id="t-cuo" type="button">Cuotas</button>
-</nav>
 <section id="p-pct">
+<div class="c1">
 <label for="m">Monto</label>
 <input id="m" type="text" inputmode="decimal" placeholder="100">
 <label for="p">Porcentaje (%)</label>
 <input id="p" type="text" inputmode="decimal" placeholder="15">
+<div class="chips"><button type="button" data-pct="5">5%</button><button type="button" data-pct="7">7%</button><button type="button" data-pct="10">10%</button><button type="button" data-pct="15">15%</button></div>
+<div id="out" class="total">0.00</div>
+<div id="det" class="det">—</div>
+</div>
+<div class="c2">
 <div class="row">
 <button id="b-sum" class="ok" type="button">Sumar +</button>
 <button id="b-res" class="bad" type="button">Restar -</button>
@@ -96,14 +100,17 @@ input,select{height:40px}
 <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="C">C</button>
 <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="B">⌫</button>
 <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="00">00</button>
-<button type="button" data-k="0">0</button><button type="button" data-k=".">.</button><button type="button" id="pad-res" class="bad">-</button><button type="button" id="pad-sum" class="ok">+</button>
+<button type="button" data-k="0">0</button><button type="button" data-k=".">.</button>
 </div>
-<div id="out" class="total">0.00</div>
-<div id="det" class="det">—</div>
 <button id="b-clr-pct" class="mu full" type="button">Limpiar</button>
+<details id="h-box"><summary>Últimos cálculos</summary><div id="h-list"></div><button id="h-clr" class="mu full" type="button">Borrar historial</button></details>
+</div>
 </section>
 <section id="p-div" class="hidden">
-<div class="row"><select id="pkg-sel"></select><button id="pkg-save" class="ac icon-btn" type="button" title="Guardar paquete">✏️</button></div>
+<label for="pkg-sel">Paquetes guardados</label>
+<select id="pkg-sel"></select>
+<input id="pkg-name" type="text" placeholder="Nombre del paquete" style="margin-top:8px">
+<div class="row"><button id="pkg-save" class="ac" type="button">Guardar</button><button id="pkg-del" class="bad" type="button">Borrar paquete</button></div>
 <label for="d-tot">Monto total ($)</label>
 <input id="d-tot" type="number" step="any" placeholder="1000">
 <div id="d-sum" class="det">Asignado: 0% | Restante: $0.00</div>
@@ -123,6 +130,12 @@ input,select{height:40px}
 <button id="c-clr" class="mu full" type="button">Limpiar</button>
 </section>
 </main>
+<nav class="tabs" aria-label="Modos">
+<button id="t-pct" class="active" type="button">Porcentaje</button>
+<button id="t-div" type="button">Dividendos</button>
+<button id="t-cuo" type="button">Cuotas</button>
+</nav>
+
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -130,7 +143,11 @@ input,select{height:40px}
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
-  const toNum = (v) => parseFloat(String(v || "").replace(",", ".").trim());
+  const toNum = (v) => {
+    let s = String(v || "").trim();
+    s = /^-?[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(s) ? s.replace(/,/g, "") : s.replace(",", ".");
+    return /^-?(\d+(\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN;
+  };
   const on = (id, fn, ev = "click") => $(id).addEventListener(ev, fn);
 
   function getStore(key, fallback) {
@@ -180,7 +197,7 @@ input,select{height:40px}
   const inputM = $("m");
   const inputP = $("p");
   let activo = inputM;
-  let padOn = false;
+  let padOn = getStore("calc_pad", "1") === "1";
 
   function marcar(el) {
     activo = el;
@@ -194,13 +211,15 @@ input,select{height:40px}
   marcar(inputM);
 
   // Con el pad visible no sale el teclado del teléfono
+  function verPad() {
+    $("pad").classList.toggle("hidden", !padOn);
+    [inputM, inputP].forEach((el) => { el.readOnly = padOn; el.blur(); });
+  }
+  verPad();
   on("b-pad", () => {
     padOn = !padOn;
-    $("pad").classList.toggle("hidden", !padOn);
-    [inputM, inputP].forEach((el) => {
-      el.readOnly = padOn;
-      el.blur();
-    });
+    setStore("calc_pad", padOn ? "1" : "0");
+    verPad();
   });
 
   document.querySelectorAll("#pad [data-k]").forEach((b) => {
@@ -229,11 +248,44 @@ input,select{height:40px}
       $("det").textContent = "Cambio: " + (tipo === "sum" ? "+" : "-") + fmt(parte);
     }
   }
+  let hist = [];
+  try { hist = JSON.parse(getStore("calc_hist", "[]")) || []; } catch (e) {}
+  function verHist() {
+    $("h-list").innerHTML = "";
+    $("h-box").classList.toggle("hidden", !hist.length);
+    hist.forEach((h) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "h-item";
+      b.textContent = h.texto;
+      b.addEventListener("click", () => { inputM.value = h.m; inputP.value = h.p; });
+      $("h-list").appendChild(b);
+    });
+  }
+  function anotar() {
+    const r = $("out").textContent;
+    if (r === "Error") return;
+    const texto = inputM.value + " | " + inputP.value + "% → " + r;
+    hist = [{ texto, m: inputM.value, p: inputP.value }, ...hist].slice(0, 5);
+    setStore("calc_hist", JSON.stringify(hist));
+    verHist();
+  }
+  verHist();
+  on("h-clr", () => { hist = []; setStore("calc_hist", "[]"); verHist(); });
+  on("out", () => {
+    const r = $("out").textContent;
+    if (r === "Error" || !navigator.clipboard) return;
+    navigator.clipboard.writeText(r)
+      .then(() => { $("det").textContent = "Copiado: " + r; })
+      .catch(() => { $("det").textContent = "No se pudo copiar"; });
+  });
+  ["b-sum", "b-res", "b-sac"].forEach((id) =>
+    $(id).addEventListener("click", () => setTimeout(anotar, 0)));
+  document.querySelectorAll("[data-pct]").forEach((b) =>
+    b.addEventListener("click", () => { inputP.value = b.dataset.pct; }));
   on("b-sum", () => operar("sum"));
   on("b-res", () => operar("res"));
   on("b-sac", () => operar("sac"));
-  on("pad-sum", () => operar("sum"));
-  on("pad-res", () => operar("res"));
   on("b-clr-pct", () => {
     inputM.value = "";
     inputP.value = "";
@@ -243,20 +295,30 @@ input,select{height:40px}
   });
 
   // Dividendos y paquetes
-  const PKG_KEY = "calc_paquetes_v1";
   const base = () => [
     { nombre: "Parte 1", pct: 50 },
     { nombre: "Parte 2", pct: 30 },
     { nombre: "Parte 3", pct: 20 }
   ];
-  let paquetes = [null, null, null];
+  const copia = (l) => l.map((x) => ({ ...x }));
+  let paquetes = [];
   try {
-    const g = JSON.parse(getStore(PKG_KEY, "null"));
+    const g = JSON.parse(getStore("calc_paquetes_v2", "null"));
     if (Array.isArray(g)) paquetes = g;
+    else {
+      const v = JSON.parse(getStore("calc_paquetes_v1", "[]")) || [];
+      v.forEach((p, i) => { if (p) paquetes.push({ nombre: "Paquete " + (i + 1), partes: p }); });
+    }
   } catch (e) {}
-  let partes = paquetes[0] ? paquetes[0].map((x) => ({ ...x })) : base();
+  let partes = base();
 
-  paquetes.forEach((_, i) => $("pkg-sel").add(new Option("Paquete " + (i + 1), i)));
+  function lista(sel) {
+    $("pkg-sel").innerHTML = "";
+    $("pkg-sel").add(new Option("Nuevo paquete", ""));
+    paquetes.forEach((p, i) => $("pkg-sel").add(new Option(p.nombre, i)));
+    $("pkg-sel").value = sel;
+  }
+  lista("");
 
   function calcular() {
     const total = toNum($("d-tot").value) || 0;
@@ -266,7 +328,8 @@ input,select{height:40px}
       el.textContent = "$" + fmt(total * partes[i].pct / 100);
     });
     $("d-sum").textContent = "Asignado: " + +suma.toFixed(2) +
-      "% | Restante: $" + fmt(total * (100 - suma) / 100);
+      "% | Restante: $" + fmt(total * (100 - suma) / 100) +
+      (suma > 100.001 ? " ⚠️ Pasa del 100%" : "");
   }
 
   function pintar() {
@@ -306,15 +369,42 @@ input,select{height:40px}
   });
   on("pkg-sel", () => {
     const g = paquetes[$("pkg-sel").value];
-    partes = g ? g.map((x) => ({ ...x })) : base();
+    partes = g ? copia(g.partes) : base();
+    $("pkg-name").value = g ? g.nombre : "";
     pintar();
   }, "change");
+  const guardar = () => setStore("calc_paquetes_v2", JSON.stringify(paquetes));
   on("pkg-save", () => {
-    paquetes[$("pkg-sel").value] = partes.map((x) => ({ ...x }));
-    setStore(PKG_KEY, JSON.stringify(paquetes));
-    $("pkg-save").textContent = "✅";
-    setTimeout(() => { $("pkg-save").textContent = "✏️"; }, 1200);
+    const nombre = $("pkg-name").value.trim() || "Paquete " + (paquetes.length + 1);
+    let i = paquetes.findIndex((p) => p.nombre === nombre);
+    if (i < 0) i = paquetes.length;
+    paquetes[i] = { nombre, partes: copia(partes) };
+    guardar();
+    lista(i);
+    $("pkg-name").value = nombre;
+    $("pkg-save").textContent = "Guardado ✅";
+    setTimeout(() => { $("pkg-save").textContent = "Guardar"; }, 1200);
   });
+  let espera = null;
+  on("pkg-del", () => {
+    const i = $("pkg-sel").value;
+    if (i === "") return;
+    if (espera !== i) {
+      espera = i;
+      $("pkg-del").textContent = "Toca otra vez";
+      setTimeout(() => { espera = null; $("pkg-del").textContent = "Borrar paquete"; }, 2500);
+      return;
+    }
+    paquetes.splice(Number(i), 1);
+    guardar();
+    lista("");
+    $("pkg-name").value = "";
+    partes = base();
+    pintar();
+    espera = null;
+    $("pkg-del").textContent = "Borrar paquete";
+  });
+  on("d-clr", () => { $("pkg-sel").value = ""; $("pkg-name").value = ""; });
   pintar();
 
   // Cuotas
