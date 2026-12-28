@@ -311,11 +311,7 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
   });
 
   // Dividendos y paquetes
-  const base = () => [
-    { nombre: "Parte 1", pct: 50 },
-    { nombre: "Parte 2", pct: 30 },
-    { nombre: "Parte 3", pct: 20 }
-  ];
+  const base = () => [];
   const copia = (l) => l.map((x) => ({ ...x }));
   let paquetes = [];
   try {
@@ -391,6 +387,11 @@ summary{padding:12px 0;text-align:center;color:var(--soft);cursor:pointer}
   }, "change");
   const guardar = () => setStore("calc_paquetes_v2", JSON.stringify(paquetes));
   on("pkg-save", () => {
+    if (!partes.length) {
+      $("pkg-save").textContent = "Agrega una parte";
+      setTimeout(() => { $("pkg-save").textContent = "Guardar"; }, 1500);
+      return;
+    }
     const nombre = $("pkg-name").value.trim() || "Paquete " + (paquetes.length + 1);
     let i = paquetes.findIndex((p) => p.nombre === nombre);
     if (i < 0) i = paquetes.length;
